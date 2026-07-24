@@ -1,0 +1,68 @@
+.booking-card {
+  max-width: 480px;
+
+  // Mesmas cores da legenda da aba Calendário (incoming-bookings.component.scss).
+  &--pending {
+    border-color: var(--mat-sys-tertiary, #f59e0b);
+  }
+
+  &--confirmed {
+    border-color: var(--mat-sys-primary, #16a34a);
+  }
+
+  &--completed {
+    border-color: var(--mat-sys-outline, #9ca3af);
+  }
+
+  &--cancelled {
+    border-color: var(--mat-sys-error, #dc2626);
+  }
+
+  &__time-range {
+    font-weight: 500;
+  }
+
+  &__free-estimate-label {
+    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  &__cancelled-by {
+    margin-top: 4px;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  &__cancellation-reason {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
+  }
+
+  &__contact {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+    h3 {
+      margin: 0 0 4px;
+    }
+  }
+
+  &__address {
+    margin-top: 8px;
+
+    p {
+      margin: 0 0 2px;
+      font-size: 0.875rem;
+      color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
+    }
+
+    .booking-card__distance {
+      font-weight: 500;
+      color: var(--mat-sys-on-surface, inherit);
+    }
+  }
+}

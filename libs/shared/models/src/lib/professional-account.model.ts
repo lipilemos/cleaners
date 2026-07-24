@@ -9,6 +9,11 @@ export interface ProfessionalAccount {
   readonly phone: string;
   readonly photoUrl: string;
   readonly address: ProfessionalAccountAddress;
+  // Presente ("Professional") quando este objeto vem de login/registro/GET me — usado pelo guard de
+  // sessão do professional-portal (ver @cleaners/auth SessionAccount). Ausente quando este mesmo model é
+  // usado pela feature professional-profile (GET/PUT /api/professionals/me/account-data), cujo DTO não
+  // carrega account_type.
+  readonly accountType?: 'Professional';
 }
 
 export interface ProfessionalAccountAddress {

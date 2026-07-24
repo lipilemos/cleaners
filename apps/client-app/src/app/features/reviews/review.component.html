@@ -14,7 +14,7 @@
         <mat-card-title>{{ pro.name }}</mat-card-title>
       </mat-card-header>
       <mat-card-content>
-        <form class="review__form" (ngSubmit)="submit()">
+        <form class="review__form" [formGroup]="form" (ngSubmit)="submit()">
           <div class="review__rating-field">
             <span id="review-rating-label">{{
               'reviews.ratingLabel' | transloco
@@ -36,10 +36,10 @@
             <textarea
               matInput
               rows="4"
-              [formControl]="commentControl"
+              formControlName="comment"
               [placeholder]="'reviews.commentPlaceholder' | transloco"
             ></textarea>
-            <app-form-field-error [control]="commentControl" />
+            <app-form-field-error [control]="form.controls.comment" />
           </mat-form-field>
 
           @if (submitErrorKey(); as submitError) {

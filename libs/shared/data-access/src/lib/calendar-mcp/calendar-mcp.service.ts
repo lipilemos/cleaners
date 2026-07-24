@@ -55,10 +55,21 @@ export class CalendarMcpService {
     );
   }
 
-  cancelBooking(bookingId: string): Observable<Booking> {
+  // Só o Professional dono, só a partir de 'confirmed' — backend valida (ver incoming-bookings, ação
+  // "Marcar como concluído"). Desbloqueia o botão "Avaliar" do User em my-bookings.
+  completeBooking(bookingId: string): Observable<Booking> {
+    return this.http.post<Booking>(
+      `${this.apiBaseUrl}/bookings/${bookingId}/complete`,
+      {},
+    );
+  }
+
+  // reason é obrigatório (backend valida com [Required], 400 se vazio) — recusar ou cancelar sempre
+  // exige uma justificativa, ver CancelReasonDialogComponent (libs/shared/ui).
+  cancelBooking(bookingId: string, reason: string): Observable<Booking> {
     return this.http.post<Booking>(
       `${this.apiBaseUrl}/bookings/${bookingId}/cancel`,
-      {},
+      { reason },
     );
   }
 

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Booking } from '@cleaners/models';
-import { API_BASE_URL } from '@cleaners/util';
+import { API_BASE_URL, GeoPoint } from '@cleaners/util';
 import { Observable, map } from 'rxjs';
 import { BookingDto, toBookingModel } from './booking.dto';
 
@@ -12,10 +12,20 @@ export class BookingsService {
   private readonly http = inject(HttpClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  // "Meus bookings" é resolvido pelo backend a partir da sessão (cookie) — nenhum id de usuário é passado aqui.
-  getMine(): Observable<Booking[]> {
+  // "Meus bookings" é resolvido pelo backend a partir da sessão (cookie) — nenhum id de usuário é passado
+  // aqui. viewerPosition (opcional) é a posição atual do profissional (LocationStore do
+  // professional-portal) — usada só pelo backend para calcular BookingCustomerContact.distanceKm; nunca
+  // enviamos/recebemos a lat/lng do cliente (CLAUDE.md secao 5.4).
+  getMine(viewerPosition?: GeoPoint): Observable<Booking[]> {
     return this.http
-      .get<BookingDto[]>(`${this.apiBaseUrl}/bookings`)
+      .get<BookingDto[]>(`${this.apiBaseUrl}/bookings`, {
+        params: viewerPosition
+          ? {
+              viewerLatitude: viewerPosition.latitude,
+              viewerLongitude: viewerPosition.longitude,
+            }
+          : {},
+      })
       .pipe(map((dtos) => dtos.map(toBookingModel)));
   }
 

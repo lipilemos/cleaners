@@ -29,8 +29,12 @@ export class BookingStatusHubService {
       return;
     }
 
+    // O hub é mapeado na raiz do host .NET (Program.cs: app.MapHub<BookingsHub>("/hubs/bookings")),
+    // fora do prefixo /api usado pelo resto das chamadas REST — por isso removemos o sufixo /api de
+    // apiBaseUrl aqui, em vez de concatenar direto como os outros services desta lib.
+    const hubOrigin = this.apiBaseUrl.replace(/\/api\/?$/, '');
     this.connection = new HubConnectionBuilder()
-      .withUrl(`${this.apiBaseUrl}/hubs/bookings`, { withCredentials: true })
+      .withUrl(`${hubOrigin}/hubs/bookings`, { withCredentials: true })
       .withAutomaticReconnect()
       .build();
 

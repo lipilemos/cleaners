@@ -4,9 +4,11 @@ import {
   createRedirectIfAuthenticatedGuard,
 } from '@cleaners/auth';
 
-const authGuard = createAuthGuard('/login');
-const redirectIfAuthenticatedGuard =
-  createRedirectIfAuthenticatedGuard('/availability');
+const authGuard = createAuthGuard('/login', 'Professional');
+const redirectIfAuthenticatedGuard = createRedirectIfAuthenticatedGuard(
+  '/availability',
+  'Professional',
+);
 
 export const appRoutes: Route[] = [
   {

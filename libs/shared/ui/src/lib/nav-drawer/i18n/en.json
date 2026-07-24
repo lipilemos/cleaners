@@ -1,7 +1,11 @@
 {
   "greeting": "Hello, {{name}}!",
+  "homeLink": "Home",
+  "homeLinkAriaLabel": "Go to home",
   "profileLink": "My profile",
   "profileLinkAriaLabel": "Go to my profile",
+  "bookingsLink": "My bookings",
+  "bookingsLinkAriaLabel": "Go to my bookings",
   "logoutButton": "Log out",
   "versionLabel": "Version {{version}}"
 }

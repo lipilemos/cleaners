@@ -61,13 +61,20 @@
     "rejectButton": "Decline",
     "acceptErrorMessage": "We couldn't accept this booking. Please try again.",
     "rejectErrorMessage": "We couldn't decline this booking. Please try again.",
+    "completeButton": "Mark as completed",
+    "completeErrorMessage": "We couldn't mark this booking as completed. Please try again.",
     "confirmedTabLabel": "Confirmed",
     "emptyConfirmedMessage": "No confirmed bookings right now.",
     "contactTitle": "Customer contact",
     "callButtonAriaLabel": "Call {{name}}",
+    "zipCodeLabel": "ZIP code",
+    "distanceLabel": "≈ {{distance}} km away",
     "historyTabLabel": "History",
     "emptyHistoryMessage": "No completed or cancelled bookings yet.",
-    "statusLabel": "Status"
+    "statusLabel": "Status",
+    "cancelledByUser": "Cancelled by the customer",
+    "cancelledByProfessional": "Cancelled by you",
+    "cancellationReasonLabel": "Reason: {{reason}}"
   },
   "bookingStatus": {
     "pending": "Awaiting confirmation",

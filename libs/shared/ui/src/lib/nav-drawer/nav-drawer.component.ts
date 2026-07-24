@@ -34,7 +34,15 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 })
 export class NavDrawerComponent {
   readonly userName = input.required<string>();
+  // Opcional: só o client-app tem uma "página inicial" (lista de profissionais) para linkar no
+  // drawer hoje (o professional-portal não tem esse conceito) — quando omitido, o item
+  // correspondente não é renderizado (ver nav-drawer.component.html).
+  readonly homeRoute = input<string>();
   readonly profileRoute = input.required<string>();
+  // Opcional: só o client-app tem uma tela de "meus agendamentos" no menu lateral hoje (o
+  // professional-portal gerencia pedidos recebidos via portal-toolbar, não pelo drawer) — quando
+  // omitido, o item correspondente não é renderizado (ver nav-drawer.component.html).
+  readonly bookingsRoute = input<string>();
   readonly appVersion = input.required<string>();
 
   readonly logout = output<void>();

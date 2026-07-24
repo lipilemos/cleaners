@@ -61,13 +61,20 @@
     "rejectButton": "Rechazar",
     "acceptErrorMessage": "No pudimos aceptar esta reserva. Inténtalo de nuevo.",
     "rejectErrorMessage": "No pudimos rechazar esta reserva. Inténtalo de nuevo.",
+    "completeButton": "Marcar como completado",
+    "completeErrorMessage": "No pudimos marcar este servicio como completado. Inténtalo de nuevo.",
     "confirmedTabLabel": "Confirmadas",
     "emptyConfirmedMessage": "No hay reservas confirmadas por el momento.",
     "contactTitle": "Contacto del cliente",
     "callButtonAriaLabel": "Llamar a {{name}}",
+    "zipCodeLabel": "Código postal",
+    "distanceLabel": "≈ {{distance}} km de distancia",
     "historyTabLabel": "Historial",
     "emptyHistoryMessage": "Aún no hay reservas completadas o canceladas.",
-    "statusLabel": "Estado"
+    "statusLabel": "Estado",
+    "cancelledByUser": "Cancelada por el cliente",
+    "cancelledByProfessional": "Cancelada por ti",
+    "cancellationReasonLabel": "Motivo: {{reason}}"
   },
   "bookingStatus": {
     "pending": "Esperando confirmación",

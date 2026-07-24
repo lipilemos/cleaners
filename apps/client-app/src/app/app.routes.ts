@@ -4,9 +4,11 @@ import {
   createRedirectIfAuthenticatedGuard,
 } from '@cleaners/auth';
 
-const authGuard = createAuthGuard('/login');
-const redirectIfAuthenticatedGuard =
-  createRedirectIfAuthenticatedGuard('/professionals');
+const authGuard = createAuthGuard('/login', 'User');
+const redirectIfAuthenticatedGuard = createRedirectIfAuthenticatedGuard(
+  '/professionals',
+  'User',
+);
 
 export const appRoutes: Route[] = [
   {
@@ -50,6 +52,14 @@ export const appRoutes: Route[] = [
     canActivate: [authGuard],
     loadChildren: () =>
       import('./features/reviews/reviews.routes').then((m) => m.reviewsRoutes),
+  },
+  {
+    path: 'bookings',
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/my-bookings/my-bookings.routes').then(
+        (m) => m.myBookingsRoutes,
+      ),
   },
   {
     path: 'profile',

@@ -3,6 +3,19 @@
     {{ 'navDrawer.greeting' | transloco: { name: userName() } }}
   </p>
 
+  @if (homeRoute(); as homeRoute) {
+    <a
+      mat-button
+      type="button"
+      class="nav-drawer__item"
+      [routerLink]="homeRoute"
+      [attr.aria-label]="'navDrawer.homeLinkAriaLabel' | transloco"
+    >
+      <mat-icon aria-hidden="true">home</mat-icon>
+      <span>{{ 'navDrawer.homeLink' | transloco }}</span>
+    </a>
+  }
+
   <a
     mat-button
     type="button"
@@ -13,6 +26,19 @@
     <mat-icon aria-hidden="true">person</mat-icon>
     <span>{{ 'navDrawer.profileLink' | transloco }}</span>
   </a>
+
+  @if (bookingsRoute(); as bookingsRoute) {
+    <a
+      mat-button
+      type="button"
+      class="nav-drawer__item"
+      [routerLink]="bookingsRoute"
+      [attr.aria-label]="'navDrawer.bookingsLinkAriaLabel' | transloco"
+    >
+      <mat-icon aria-hidden="true">event_note</mat-icon>
+      <span>{{ 'navDrawer.bookingsLink' | transloco }}</span>
+    </a>
+  }
 
   <app-theme-toggle class="nav-drawer__item" />
 

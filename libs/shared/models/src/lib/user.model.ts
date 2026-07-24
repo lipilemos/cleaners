@@ -6,6 +6,10 @@ export interface User {
   readonly photoUrl: string;
   readonly address: UserAddress;
   readonly preferredLanguage: string;
+  // Presente ("User") quando este objeto vem de login/registro/GET me — usado pelo guard de sessão do
+  // client-app (ver @cleaners/auth SessionAccount). Ausente quando este mesmo model é usado pela feature
+  // user-profile (GET/PUT /api/users/me), cujo DTO não carrega account_type.
+  readonly accountType?: 'User';
 }
 
 export interface UserAddress {

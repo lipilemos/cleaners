@@ -3,55 +3,25 @@ import {
   Professional,
   ProfessionalReview,
   ProfessionalSummary,
+  Service,
 } from '@cleaners/models';
+import { components } from '../../generated/api-types';
+import { toNumber } from '../openapi-number.util';
 
-// Shape real de GET /professionals/{id} hoje (ver ProfessionalDetailDto em /openapi/v1.json da API):
-// igual ao ProfessionalSummaryDto da listagem, mais reviews[] e hasConnectedCalendar para a tela de
-// perfil (client-app feature professional-detail) — não expõe endereço/CEP/telefone (CLAUDE.md 5.4/1.3).
-export interface ProfessionalDetailDto {
-  readonly id: string;
-  readonly name: string;
-  readonly photoUrl: string;
-  readonly services: readonly ProfessionalDetailServiceDto[];
-  readonly averageRating: number;
-  readonly reviewCount: number;
-  readonly isFeatured: boolean;
-  readonly city: string;
-  readonly state: string;
-  readonly hasConnectedCalendar: boolean;
-  readonly reviews: readonly ProfessionalReviewDto[];
-}
-
-export interface ProfessionalDetailServiceDto {
-  readonly id: string;
-  readonly name: string;
-  readonly description: string;
-  readonly price: number;
-  readonly currency: Currency;
-  readonly durationMinutes: number;
-}
-
-export interface ProfessionalReviewDto {
-  readonly id: string;
-  readonly authorName: string;
-  readonly rating: number;
-  readonly comment: string;
-  readonly createdAt: string;
-}
+export type ProfessionalDetailDto =
+  components['schemas']['ProfessionalDetailDto'];
+export type ServiceDto = components['schemas']['ServiceDto'];
+export type ProfessionalReviewDto =
+  components['schemas']['ProfessionalReviewDto'];
+export type ProfessionalSummaryDto =
+  components['schemas']['ProfessionalSummaryDto'];
 
 export function toProfessionalModel(dto: ProfessionalDetailDto): Professional {
   return {
     id: dto.id,
     name: dto.name,
     photoUrl: dto.photoUrl,
-    services: dto.services.map((service) => ({
-      id: service.id,
-      name: service.name,
-      description: service.description,
-      priceFrom: service.price,
-      currency: service.currency,
-      durationMinutes: service.durationMinutes,
-    })),
+    services: dto.services.map(toServiceModel),
     reviews: dto.reviews.map(toProfessionalReviewModel),
     city: dto.city,
     state: dto.state,
@@ -60,7 +30,18 @@ export function toProfessionalModel(dto: ProfessionalDetailDto): Professional {
   };
 }
 
-function toProfessionalReviewModel(
+export function toServiceModel(dto: ServiceDto): Service {
+  return {
+    id: dto.id,
+    name: dto.name,
+    description: dto.description,
+    priceFrom: toNumber(dto.price),
+    currency: dto.currency as Currency,
+    durationMinutes: toNumber(dto.durationMinutes),
+  };
+}
+
+export function toProfessionalReviewModel(
   dto: ProfessionalReviewDto,
 ): ProfessionalReview {
   return {
@@ -68,30 +49,30 @@ function toProfessionalReviewModel(
     authorName: dto.authorName,
     rating: Math.min(
       5,
-      Math.max(1, Math.round(dto.rating)),
+      Math.max(1, Math.round(toNumber(dto.rating))),
     ) as ProfessionalReview['rating'],
     comment: dto.comment || undefined,
     createdAt: dto.createdAt,
   };
 }
 
-// Shape real de GET /professionals hoje (ver ProfessionalSummaryDto em /openapi/v1.json da API) — não
-// tem endereço completo/reviews/hasConnectedCalendar, por isso usa ProfessionalSummary em vez de forçar
-// o Professional completo (que exigiria inventar esses campos).
-export interface ProfessionalSummaryDto {
-  readonly id: string;
-  readonly name: string;
-  readonly photoUrl: string;
-  readonly services: readonly { readonly id: string; readonly name: string }[];
-  readonly averageRating: number;
-  readonly reviewCount: number;
-  readonly isFeatured: boolean;
-  readonly city: string;
-  readonly state: string;
-}
-
+// Shape resumida de GET /professionals (listagem) — não tem endereço completo/reviews/
+// hasConnectedCalendar, por isso usa ProfessionalSummary em vez do Professional completo.
 export function toProfessionalSummary(
   dto: ProfessionalSummaryDto,
 ): ProfessionalSummary {
-  return dto;
+  return {
+    id: dto.id,
+    name: dto.name,
+    photoUrl: dto.photoUrl,
+    services: dto.services.map((service) => ({
+      id: service.id,
+      name: service.name,
+    })),
+    averageRating: toNumber(dto.averageRating),
+    reviewCount: toNumber(dto.reviewCount),
+    isFeatured: dto.isFeatured,
+    city: dto.city,
+    state: dto.state,
+  };
 }

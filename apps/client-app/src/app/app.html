@@ -3,7 +3,9 @@
   <mat-sidenav #sidenav mode="over">
     <app-nav-drawer
       [userName]="accountName()"
+      homeRoute="/professionals"
       profileRoute="/profile"
+      bookingsRoute="/bookings"
       [appVersion]="appVersion"
       (logout)="logout()"
     />
