@@ -1,7 +1,11 @@
 {
   "greeting": "¡Hola, {{name}}!",
+  "homeLink": "Página de inicio",
+  "homeLinkAriaLabel": "Ir a la página de inicio",
   "profileLink": "Mi perfil",
   "profileLinkAriaLabel": "Ir a mi perfil",
+  "bookingsLink": "Mis reservas",
+  "bookingsLinkAriaLabel": "Ir a mis reservas",
   "logoutButton": "Cerrar sesión",
   "versionLabel": "Versión {{version}}"
 }

@@ -69,6 +69,11 @@
             "glob": "**/*",
             "input": "libs/shared/ui/src/lib/nav-drawer/i18n",
             "output": "assets/i18n/navDrawer"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/shared/ui/src/lib/cancel-reason-dialog/i18n",
+            "output": "assets/i18n/cancelReasonDialog"
           }
         ],
         "styles": ["apps/professional-portal/src/styles.scss"]
@@ -121,6 +126,9 @@
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
+      "options": {
+        "port": 4201
+      },
       "configurations": {
         "production": {
           "buildTarget": "professional-portal:build:production"

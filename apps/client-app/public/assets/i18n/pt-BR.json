@@ -67,6 +67,27 @@
     "successMessage": "Avaliação enviada. Obrigado!",
     "errorMessage": "Não foi possível enviar sua avaliação. Tente novamente."
   },
+  "myBookings": {
+    "title": "Meus agendamentos",
+    "loadingMessage": "Carregando seus agendamentos...",
+    "loadErrorMessage": "Não foi possível carregar seus agendamentos.",
+    "pendingTabLabel": "Pendentes ({{count}})",
+    "confirmedTabLabel": "Confirmados",
+    "historyTabLabel": "Histórico",
+    "emptyPendingMessage": "Nenhum agendamento pendente no momento.",
+    "emptyConfirmedMessage": "Nenhum agendamento confirmado no momento.",
+    "emptyHistoryMessage": "Nenhum agendamento concluído ou cancelado ainda.",
+    "freeEstimateLabel": "Visita para orçamento",
+    "statusLabel": "Status",
+    "cancelButton": "Cancelar agendamento",
+    "cancelErrorMessage": "Não foi possível cancelar este agendamento. Tente novamente.",
+    "reviewButton": "Avaliar profissional",
+    "alreadyReviewedLabel": "Você já avaliou este profissional.",
+    "viewProfessionalAriaLabel": "Ver perfil de {{name}}",
+    "cancelledByUser": "Cancelado por você",
+    "cancelledByProfessional": "Cancelado pelo profissional",
+    "cancellationReasonLabel": "Motivo: {{reason}}"
+  },
   "userProfile": {
     "title": "Meus dados",
     "loadingMessage": "Carregando seus dados...",

@@ -6,19 +6,20 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { DateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTabsModule } from '@angular/material/tabs';
 import { LANG_TO_LOCALE_MAPPING, LanguageStore } from '@cleaners/i18n';
 import { Booking } from '@cleaners/models';
+import { CancelReasonDialogComponent } from '@cleaners/ui';
 import { toDateKey } from '@cleaners/util';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TranslocoDatePipe } from '@jsverse/transloco-locale';
+import { LocationStore } from '../../core/location/location.store';
 import { PortalToolbarComponent } from '../../core/shell/portal-toolbar/portal-toolbar.component';
+import { BookingCardComponent } from './booking-card/booking-card.component';
 import { IncomingBookingsStore } from './incoming-bookings.store';
 
 // CSS aplicado à célula do mat-calendar (aba Calendário) quando o dia tem ao menos um Booking.
@@ -40,19 +41,18 @@ const CALENDAR_DAY_CLASS_BY_STATUS: Record<Booking['status'], string> = {
 
 // Container da feature `incoming-bookings` (T28/T29/T32, ver skill google-calendar-mcp-scheduling):
 // lista os pedidos recebidos pelo profissional logado, aceita/recusa e reflete atualizações em tempo
-// real via SignalR (delegado ao store). O telefone do cliente (T29, CLAUDE.md secao 5.4) só é
-// renderizado quando `booking.customerContact` vem preenchido pelo backend, isto é, nunca antes da
-// confirmação — este componente não decide isso, apenas reflete o que a API devolve.
+// real via SignalR (delegado ao store). O contato do cliente (T29, CLAUDE.md secao 5.4) é renderizado
+// pelo BookingCardComponent, em dois níveis (básico desde 'pending', endereço exato só a partir de
+// 'confirmed'/'completed'), sempre só quando `booking.customerContact` vem preenchido pelo backend —
+// este componente não decide isso, apenas reflete o que a API devolve.
 @Component({
   selector: 'app-incoming-bookings',
   standalone: true,
   imports: [
-    MatButtonModule,
-    MatCardModule,
     MatDatepickerModule,
-    MatIconModule,
     MatProgressSpinnerModule,
     MatTabsModule,
+    BookingCardComponent,
     PortalToolbarComponent,
     TranslocoDatePipe,
     TranslocoPipe,
@@ -63,9 +63,11 @@ const CALENDAR_DAY_CLASS_BY_STATUS: Record<Booking['status'], string> = {
 })
 export class IncomingBookingsComponent {
   protected readonly store = inject(IncomingBookingsStore);
+  protected readonly locationStore = inject(LocationStore);
 
   private readonly dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
   private readonly languageStore = inject(LanguageStore);
+  private readonly dialog = inject(MatDialog);
 
   // Dia selecionado na aba Calendário — estado puramente de interação de UI (não é dado de domínio),
   // por isso vive no componente e não no store (mesmo padrão do rulesForm em AvailabilityComponent).
@@ -78,7 +80,17 @@ export class IncomingBookingsComponent {
   );
 
   constructor() {
+    // Carrega a lista imediatamente — não pode ficar bloqueada esperando permissão de geolocalização.
     this.store.load();
+
+    // A posição do profissional só serve para o backend calcular a distância até o cliente (ver
+    // BookingsService.getMine); assim que ela resolve, recarrega pra preencher `distanceKm` nos cards.
+    this.locationStore.requestCurrentPosition();
+    effect(() => {
+      if (this.locationStore.position()) {
+        this.store.load();
+      }
+    });
 
     // mat-calendar não segue LanguageStore sozinho (seu DateAdapter é lido uma vez na injeção) —
     // sincroniza nomes de mês/dia com o idioma ativo, mesma fonte usada por TranslocoDatePipe.
@@ -93,18 +105,18 @@ export class IncomingBookingsComponent {
     this.store.accept(booking.id);
   }
 
+  protected complete(booking: Booking): void {
+    this.store.complete(booking.id);
+  }
+
   protected reject(booking: Booking): void {
-    this.store.reject(booking.id);
-  }
+    const dialogRef = this.dialog.open(CancelReasonDialogComponent);
 
-  // Nunca loga o telefone (CLAUDE.md secao 5.4) — só monta o href `tel:`, tratado pelo próprio
-  // navegador/dispositivo, sem passar pela URL da aplicação nem por analytics.
-  protected telHref(phone: string): string {
-    return `tel:${phone.replace(/\D/g, '')}`;
-  }
-
-  protected statusKey(status: Booking['status']): string {
-    return `bookingStatus.${status}`;
+    dialogRef.afterClosed().subscribe((reason) => {
+      if (reason) {
+        this.store.reject(booking.id, reason);
+      }
+    });
   }
 
   protected onCalendarDaySelected(date: Date | null): void {

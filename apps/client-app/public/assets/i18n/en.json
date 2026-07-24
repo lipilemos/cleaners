@@ -67,6 +67,27 @@
     "successMessage": "Review submitted. Thank you!",
     "errorMessage": "We couldn't submit your review. Please try again."
   },
+  "myBookings": {
+    "title": "My bookings",
+    "loadingMessage": "Loading your bookings...",
+    "loadErrorMessage": "We couldn't load your bookings.",
+    "pendingTabLabel": "Pending ({{count}})",
+    "confirmedTabLabel": "Confirmed",
+    "historyTabLabel": "History",
+    "emptyPendingMessage": "No pending bookings right now.",
+    "emptyConfirmedMessage": "No confirmed bookings right now.",
+    "emptyHistoryMessage": "No completed or cancelled bookings yet.",
+    "freeEstimateLabel": "Free estimate visit",
+    "statusLabel": "Status",
+    "cancelButton": "Cancel booking",
+    "cancelErrorMessage": "We couldn't cancel this booking. Please try again.",
+    "reviewButton": "Rate professional",
+    "alreadyReviewedLabel": "You already rated this professional.",
+    "viewProfessionalAriaLabel": "View {{name}}'s profile",
+    "cancelledByUser": "Cancelled by you",
+    "cancelledByProfessional": "Cancelled by the professional",
+    "cancellationReasonLabel": "Reason: {{reason}}"
+  },
   "userProfile": {
     "title": "My contact details",
     "loadingMessage": "Loading your details...",

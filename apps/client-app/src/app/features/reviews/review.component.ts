@@ -74,10 +74,13 @@ export class ReviewComponent {
   protected readonly submitting = signal(false);
   protected readonly submitErrorKey = signal<string | null>(null);
 
-  protected readonly commentControl = this.formBuilder.nonNullable.control('', [
-    Validators.required,
-    Validators.maxLength(500),
-  ]);
+  // [formGroup] (em vez de um FormControl avulso) é o que dá ao <form> a diretiva
+  // FormGroupDirective, responsável por interceptar o submit nativo e emitir (ngSubmit)
+  // com preventDefault. Sem isso, o clique no botão dispara um submit HTML real
+  // (reload da página) porque nenhuma diretiva de forms se liga ao elemento <form>.
+  protected readonly form = this.formBuilder.nonNullable.group({
+    comment: ['', [Validators.required, Validators.maxLength(500)]],
+  });
 
   constructor() {
     effect(() => {
@@ -95,9 +98,9 @@ export class ReviewComponent {
 
   protected submit(): void {
     this.ratingTouched.set(true);
-    this.commentControl.markAsTouched();
+    this.form.controls.comment.markAsTouched();
 
-    if (this.rating() === 0 || this.commentControl.invalid) {
+    if (this.rating() === 0 || this.form.invalid) {
       return;
     }
 
@@ -115,7 +118,7 @@ export class ReviewComponent {
         professionalId,
         bookingId,
         rating: this.rating() as 1 | 2 | 3 | 4 | 5,
-        comment: this.commentControl.getRawValue(),
+        comment: this.form.controls.comment.getRawValue(),
       })
       .subscribe({
         next: () => {

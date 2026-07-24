@@ -17,30 +17,6 @@
     padding-top: 16px;
   }
 
-  &__card {
-    max-width: 480px;
-  }
-
-  &__time-range {
-    font-weight: 500;
-  }
-
-  &__free-estimate-label {
-    color: var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6));
-    font-size: 0.875rem;
-    margin: 0;
-  }
-
-  &__contact {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(0, 0, 0, 0.12);
-
-    h3 {
-      margin: 0 0 4px;
-    }
-  }
-
   &__calendar-tab {
     display: flex;
     flex-direction: column;

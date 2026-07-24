@@ -64,77 +64,15 @@
             } @else {
               <div class="incoming-bookings__list">
                 @for (booking of selectedDayBookings(); track booking.id) {
-                  <mat-card
-                    appearance="outlined"
-                    class="incoming-bookings__card"
-                  >
-                    <mat-card-content>
-                      <p class="incoming-bookings__time-range">
-                        {{
-                          booking.startAt
-                            | translocoDate
-                              : { dateStyle: 'medium', timeStyle: 'short' }
-                        }}
-                        –
-                        {{
-                          booking.endAt | translocoDate: { timeStyle: 'short' }
-                        }}
-                      </p>
-                      <p class="incoming-bookings__free-estimate-label">
-                        {{ 'incomingBookings.freeEstimateLabel' | transloco }}
-                      </p>
-                      <p>
-                        {{ 'incomingBookings.statusLabel' | transloco }}:
-                        {{ statusKey(booking.status) | transloco }}
-                      </p>
-
-                      @if (booking.customerContact; as contact) {
-                        <div class="incoming-bookings__contact">
-                          <h3>
-                            {{ 'incomingBookings.contactTitle' | transloco }}
-                          </h3>
-                          <p>{{ contact.name }}</p>
-                          <a
-                            mat-stroked-button
-                            type="button"
-                            [href]="telHref(contact.phone)"
-                            [attr.aria-label]="
-                              'incomingBookings.callButtonAriaLabel'
-                                | transloco: { name: contact.name }
-                            "
-                          >
-                            <mat-icon>call</mat-icon>
-                            {{ contact.phone }}
-                          </a>
-                        </div>
-                      }
-                    </mat-card-content>
-
-                    @if (booking.status === 'pending') {
-                      <mat-card-actions>
-                        <button
-                          mat-flat-button
-                          type="button"
-                          color="primary"
-                          class="incoming-bookings__accept-button"
-                          [disabled]="store.isProcessing(booking.id)"
-                          (click)="accept(booking)"
-                        >
-                          {{ 'incomingBookings.acceptButton' | transloco }}
-                        </button>
-                        <button
-                          mat-stroked-button
-                          type="button"
-                          color="warn"
-                          class="incoming-bookings__reject-button"
-                          [disabled]="store.isProcessing(booking.id)"
-                          (click)="reject(booking)"
-                        >
-                          {{ 'incomingBookings.rejectButton' | transloco }}
-                        </button>
-                      </mat-card-actions>
-                    }
-                  </mat-card>
+                  <app-booking-card
+                    [booking]="booking"
+                    [processing]="store.isProcessing(booking.id)"
+                    [showStatusLabel]="true"
+                    [borderByStatus]="true"
+                    (accept)="accept(booking)"
+                    (reject)="reject(booking)"
+                    (complete)="complete(booking)"
+                  />
                 }
               </div>
             }
@@ -153,44 +91,12 @@
             <p>{{ 'incomingBookings.emptyPendingMessage' | transloco }}</p>
           } @else {
             @for (booking of store.pendingBookings(); track booking.id) {
-              <mat-card appearance="outlined" class="incoming-bookings__card">
-                <mat-card-content>
-                  <p class="incoming-bookings__time-range">
-                    {{
-                      booking.startAt
-                        | translocoDate
-                          : { dateStyle: 'medium', timeStyle: 'short' }
-                    }}
-                    –
-                    {{ booking.endAt | translocoDate: { timeStyle: 'short' } }}
-                  </p>
-                  <p class="incoming-bookings__free-estimate-label">
-                    {{ 'incomingBookings.freeEstimateLabel' | transloco }}
-                  </p>
-                </mat-card-content>
-                <mat-card-actions>
-                  <button
-                    mat-flat-button
-                    type="button"
-                    color="primary"
-                    class="incoming-bookings__accept-button"
-                    [disabled]="store.isProcessing(booking.id)"
-                    (click)="accept(booking)"
-                  >
-                    {{ 'incomingBookings.acceptButton' | transloco }}
-                  </button>
-                  <button
-                    mat-stroked-button
-                    type="button"
-                    color="warn"
-                    class="incoming-bookings__reject-button"
-                    [disabled]="store.isProcessing(booking.id)"
-                    (click)="reject(booking)"
-                  >
-                    {{ 'incomingBookings.rejectButton' | transloco }}
-                  </button>
-                </mat-card-actions>
-              </mat-card>
+              <app-booking-card
+                [booking]="booking"
+                [processing]="store.isProcessing(booking.id)"
+                (accept)="accept(booking)"
+                (reject)="reject(booking)"
+              />
             }
           }
         </div>
@@ -202,41 +108,11 @@
             <p>{{ 'incomingBookings.emptyConfirmedMessage' | transloco }}</p>
           } @else {
             @for (booking of store.confirmedBookings(); track booking.id) {
-              <mat-card appearance="outlined" class="incoming-bookings__card">
-                <mat-card-content>
-                  <p class="incoming-bookings__time-range">
-                    {{
-                      booking.startAt
-                        | translocoDate
-                          : { dateStyle: 'medium', timeStyle: 'short' }
-                    }}
-                    –
-                    {{ booking.endAt | translocoDate: { timeStyle: 'short' } }}
-                  </p>
-                  <p class="incoming-bookings__free-estimate-label">
-                    {{ 'incomingBookings.freeEstimateLabel' | transloco }}
-                  </p>
-
-                  @if (booking.customerContact; as contact) {
-                    <div class="incoming-bookings__contact">
-                      <h3>{{ 'incomingBookings.contactTitle' | transloco }}</h3>
-                      <p>{{ contact.name }}</p>
-                      <a
-                        mat-stroked-button
-                        type="button"
-                        [href]="telHref(contact.phone)"
-                        [attr.aria-label]="
-                          'incomingBookings.callButtonAriaLabel'
-                            | transloco: { name: contact.name }
-                        "
-                      >
-                        <mat-icon>call</mat-icon>
-                        {{ contact.phone }}
-                      </a>
-                    </div>
-                  }
-                </mat-card-content>
-              </mat-card>
+              <app-booking-card
+                [booking]="booking"
+                [processing]="store.isProcessing(booking.id)"
+                (complete)="complete(booking)"
+              />
             }
           }
         </div>
@@ -248,24 +124,11 @@
             <p>{{ 'incomingBookings.emptyHistoryMessage' | transloco }}</p>
           } @else {
             @for (booking of store.historyBookings(); track booking.id) {
-              <mat-card appearance="outlined" class="incoming-bookings__card">
-                <mat-card-content>
-                  <p class="incoming-bookings__time-range">
-                    {{
-                      booking.startAt
-                        | translocoDate
-                          : { dateStyle: 'medium', timeStyle: 'short' }
-                    }}
-                  </p>
-                  <p class="incoming-bookings__free-estimate-label">
-                    {{ 'incomingBookings.freeEstimateLabel' | transloco }}
-                  </p>
-                  <p>
-                    {{ 'incomingBookings.statusLabel' | transloco }}:
-                    {{ statusKey(booking.status) | transloco }}
-                  </p>
-                </mat-card-content>
-              </mat-card>
+              <app-booking-card
+                [booking]="booking"
+                [showEndTime]="false"
+                [showStatusLabel]="true"
+              />
             }
           }
         </div>

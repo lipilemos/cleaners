@@ -16,24 +16,32 @@
   }
 
   &__rules-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: auto 140px 140px;
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 12px;
+
+    @media (max-width: 599px) {
+      grid-template-columns: 1fr;
+      row-gap: 8px;
+    }
   }
 
   &__day-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
+    display: contents;
   }
 
   &__time-field {
     width: 140px;
+
+    @media (max-width: 599px) {
+      width: 100%;
+    }
   }
 
   &__row-error {
-    width: 100%;
+    grid-column: 1 / -1;
     color: var(--mat-sys-error, red);
     margin: 0;
   }

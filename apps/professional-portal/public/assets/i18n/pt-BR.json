@@ -61,13 +61,20 @@
     "rejectButton": "Recusar",
     "acceptErrorMessage": "Não foi possível aceitar este agendamento. Tente novamente.",
     "rejectErrorMessage": "Não foi possível recusar este agendamento. Tente novamente.",
+    "completeButton": "Marcar como concluído",
+    "completeErrorMessage": "Não foi possível marcar este agendamento como concluído. Tente novamente.",
     "confirmedTabLabel": "Confirmados",
     "emptyConfirmedMessage": "Nenhum agendamento confirmado no momento.",
     "contactTitle": "Contato do cliente",
     "callButtonAriaLabel": "Ligar para {{name}}",
+    "zipCodeLabel": "CEP",
+    "distanceLabel": "≈ {{distance}} km de distância",
     "historyTabLabel": "Histórico",
     "emptyHistoryMessage": "Nenhum agendamento concluído ou cancelado ainda.",
-    "statusLabel": "Status"
+    "statusLabel": "Status",
+    "cancelledByUser": "Cancelado pelo cliente",
+    "cancelledByProfessional": "Cancelado por você",
+    "cancellationReasonLabel": "Motivo: {{reason}}"
   },
   "bookingStatus": {
     "pending": "Aguardando confirmação",

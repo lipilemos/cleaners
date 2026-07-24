@@ -1,0 +1,201 @@
+<div class="my-bookings">
+  <h1>{{ 'myBookings.title' | transloco }}</h1>
+
+  @if (store.loading()) {
+    <div class="my-bookings__state" role="status">
+      <mat-progress-spinner mode="indeterminate" diameter="32" />
+      <p>{{ 'myBookings.loadingMessage' | transloco }}</p>
+    </div>
+  } @else if (store.error(); as errorKey) {
+    <p role="alert">{{ errorKey | transloco }}</p>
+  } @else {
+    @if (store.actionErrorKey(); as actionErrorKey) {
+      <p role="alert">{{ actionErrorKey | transloco }}</p>
+    }
+
+    <mat-tab-group
+      [selectedIndex]="selectedTabIndex()"
+      (selectedIndexChange)="selectedTabIndex.set($event)"
+    >
+      <mat-tab
+        [label]="
+          'myBookings.pendingTabLabel'
+            | transloco: { count: store.pendingBookings().length }
+        "
+      >
+        <div class="my-bookings__list">
+          @if (store.pendingBookings().length === 0) {
+            <p>{{ 'myBookings.emptyPendingMessage' | transloco }}</p>
+          } @else {
+            @for (booking of store.pendingBookings(); track booking.id) {
+              <mat-card appearance="outlined" class="my-bookings__card">
+                <mat-card-content>
+                  <a
+                    class="my-bookings__professional-name"
+                    [routerLink]="professionalRoute(booking)"
+                    [attr.aria-label]="
+                      'myBookings.viewProfessionalAriaLabel'
+                        | transloco: { name: professionalName(booking) }
+                    "
+                  >
+                    {{ professionalName(booking) }}
+                  </a>
+                  <p class="my-bookings__time-range">
+                    {{
+                      booking.startAt
+                        | translocoDate
+                          : { dateStyle: 'medium', timeStyle: 'short' }
+                    }}
+                    –
+                    {{ booking.endAt | translocoDate: { timeStyle: 'short' } }}
+                  </p>
+                  <p class="my-bookings__free-estimate-label">
+                    {{ 'myBookings.freeEstimateLabel' | transloco }}
+                  </p>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    color="warn"
+                    class="my-bookings__cancel-button"
+                    [disabled]="store.isProcessing(booking.id)"
+                    (click)="cancel(booking)"
+                  >
+                    {{ 'myBookings.cancelButton' | transloco }}
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            }
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab [label]="'myBookings.confirmedTabLabel' | transloco">
+        <div class="my-bookings__list">
+          @if (store.confirmedBookings().length === 0) {
+            <p>{{ 'myBookings.emptyConfirmedMessage' | transloco }}</p>
+          } @else {
+            @for (booking of store.confirmedBookings(); track booking.id) {
+              <mat-card appearance="outlined" class="my-bookings__card">
+                <mat-card-content>
+                  <a
+                    class="my-bookings__professional-name"
+                    [routerLink]="professionalRoute(booking)"
+                    [attr.aria-label]="
+                      'myBookings.viewProfessionalAriaLabel'
+                        | transloco: { name: professionalName(booking) }
+                    "
+                  >
+                    {{ professionalName(booking) }}
+                  </a>
+                  <p class="my-bookings__time-range">
+                    {{
+                      booking.startAt
+                        | translocoDate
+                          : { dateStyle: 'medium', timeStyle: 'short' }
+                    }}
+                    –
+                    {{ booking.endAt | translocoDate: { timeStyle: 'short' } }}
+                  </p>
+                  <p class="my-bookings__free-estimate-label">
+                    {{ 'myBookings.freeEstimateLabel' | transloco }}
+                  </p>
+                </mat-card-content>
+                <mat-card-actions>
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    color="warn"
+                    class="my-bookings__cancel-button"
+                    [disabled]="store.isProcessing(booking.id)"
+                    (click)="cancel(booking)"
+                  >
+                    {{ 'myBookings.cancelButton' | transloco }}
+                  </button>
+                </mat-card-actions>
+              </mat-card>
+            }
+          }
+        </div>
+      </mat-tab>
+
+      <mat-tab [label]="'myBookings.historyTabLabel' | transloco">
+        <div class="my-bookings__list">
+          @if (store.historyBookings().length === 0) {
+            <p>{{ 'myBookings.emptyHistoryMessage' | transloco }}</p>
+          } @else {
+            @for (booking of store.historyBookings(); track booking.id) {
+              <mat-card appearance="outlined" class="my-bookings__card">
+                <mat-card-content>
+                  <a
+                    class="my-bookings__professional-name"
+                    [routerLink]="professionalRoute(booking)"
+                    [attr.aria-label]="
+                      'myBookings.viewProfessionalAriaLabel'
+                        | transloco: { name: professionalName(booking) }
+                    "
+                  >
+                    {{ professionalName(booking) }}
+                  </a>
+                  <p class="my-bookings__time-range">
+                    {{
+                      booking.startAt
+                        | translocoDate
+                          : { dateStyle: 'medium', timeStyle: 'short' }
+                    }}
+                  </p>
+                  <p class="my-bookings__free-estimate-label">
+                    {{ 'myBookings.freeEstimateLabel' | transloco }}
+                  </p>
+                  <p>
+                    {{ 'myBookings.statusLabel' | transloco }}:
+                    {{ statusKey(booking.status) | transloco }}
+                  </p>
+                  @if (
+                    booking.status === 'cancelled' &&
+                      booking.cancellationReason;
+                    as reason
+                  ) {
+                    @if (booking.cancelledBy; as cancelledBy) {
+                      <p class="my-bookings__cancelled-by">
+                        {{ cancelledByKey(cancelledBy) | transloco }}
+                      </p>
+                    }
+                    <p class="my-bookings__cancellation-reason">
+                      {{
+                        'myBookings.cancellationReasonLabel'
+                          | transloco: { reason }
+                      }}
+                    </p>
+                  }
+                </mat-card-content>
+                @if (booking.status === 'completed' && !booking.hasReview) {
+                  <mat-card-actions>
+                    <a
+                      mat-flat-button
+                      type="button"
+                      color="primary"
+                      class="my-bookings__review-button"
+                      [routerLink]="reviewRoute(booking)"
+                    >
+                      {{ 'myBookings.reviewButton' | transloco }}
+                    </a>
+                  </mat-card-actions>
+                } @else if (
+                  booking.status === 'completed' && booking.hasReview
+                ) {
+                  <mat-card-content>
+                    <p class="my-bookings__already-reviewed">
+                      {{ 'myBookings.alreadyReviewedLabel' | transloco }}
+                    </p>
+                  </mat-card-content>
+                }
+              </mat-card>
+            }
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  }
+</div>

@@ -1,8 +1,44 @@
-import { Booking } from '@cleaners/models';
+import {
+  Booking,
+  BookingCustomerContact,
+  BookingStatus,
+} from '@cleaners/models';
+import { components } from '../../generated/api-types';
+import { toNumber } from '../openapi-number.util';
 
-// Stub manual até T07 gerar os *Dto reais a partir do OpenAPI do backend — ver CLAUDE.md secao 6.2.
-export type BookingDto = Booking;
+export type BookingDto = components['schemas']['BookingDto'];
+export type BookingCustomerContactDto =
+  components['schemas']['BookingCustomerContactDto'];
 
 export function toBookingModel(dto: BookingDto): Booking {
-  return dto;
+  return {
+    id: dto.id,
+    userId: dto.userId,
+    professionalId: dto.professionalId,
+    startAt: dto.startAt,
+    endAt: dto.endAt,
+    status: dto.status as BookingStatus,
+    calendarEventId: dto.calendarEventId ?? undefined,
+    customerContact: dto.customerContact
+      ? toBookingCustomerContactModel(dto.customerContact)
+      : undefined,
+    cancellationReason: dto.cancellationReason ?? undefined,
+    cancelledBy: (dto.cancelledBy as Booking['cancelledBy']) ?? undefined,
+    hasReview: dto.hasReview,
+  };
+}
+
+function toBookingCustomerContactModel(
+  dto: BookingCustomerContactDto,
+): BookingCustomerContact {
+  return {
+    name: dto.name,
+    phone: dto.phone,
+    city: dto.city,
+    state: dto.state,
+    zipCode: dto.zipCode,
+    address: dto.address ?? undefined,
+    number: dto.number ?? undefined,
+    distanceKm: dto.distanceKm != null ? toNumber(dto.distanceKm) : undefined,
+  };
 }

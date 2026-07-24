@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>{{ 'cancelReasonDialog.title' | transloco }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="confirm()">
+  <mat-dialog-content class="cancel-reason-dialog__content">
+    <mat-form-field>
+      <mat-label>{{ 'cancelReasonDialog.reasonLabel' | transloco }}</mat-label>
+      <textarea
+        matInput
+        rows="4"
+        formControlName="reason"
+        [placeholder]="'cancelReasonDialog.reasonPlaceholder' | transloco"
+      ></textarea>
+      <app-form-field-error [control]="form.controls.reason" />
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">
+      {{ 'common.cancelButton' | transloco }}
+    </button>
+    <button mat-flat-button type="submit" color="warn">
+      {{ 'common.confirmButton' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</form>

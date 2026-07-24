@@ -1,7 +1,11 @@
 {
   "greeting": "Olá, {{name}}!",
+  "homeLink": "Página inicial",
+  "homeLinkAriaLabel": "Ir para a página inicial",
   "profileLink": "Meu perfil",
   "profileLinkAriaLabel": "Ir para meu perfil",
+  "bookingsLink": "Meus agendamentos",
+  "bookingsLinkAriaLabel": "Ir para meus agendamentos",
   "logoutButton": "Sair",
   "versionLabel": "Versão {{version}}"
 }

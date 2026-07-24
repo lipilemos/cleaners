@@ -67,6 +67,27 @@
     "successMessage": "¡Reseña enviada. Gracias!",
     "errorMessage": "No pudimos enviar tu reseña. Inténtalo de nuevo."
   },
+  "myBookings": {
+    "title": "Mis reservas",
+    "loadingMessage": "Cargando tus reservas...",
+    "loadErrorMessage": "No pudimos cargar tus reservas.",
+    "pendingTabLabel": "Pendientes ({{count}})",
+    "confirmedTabLabel": "Confirmadas",
+    "historyTabLabel": "Historial",
+    "emptyPendingMessage": "No tienes reservas pendientes por ahora.",
+    "emptyConfirmedMessage": "No tienes reservas confirmadas por ahora.",
+    "emptyHistoryMessage": "Todavía no hay reservas completadas o canceladas.",
+    "freeEstimateLabel": "Visita de presupuesto gratuito",
+    "statusLabel": "Estado",
+    "cancelButton": "Cancelar reserva",
+    "cancelErrorMessage": "No pudimos cancelar esta reserva. Inténtalo de nuevo.",
+    "reviewButton": "Calificar profesional",
+    "alreadyReviewedLabel": "Ya evaluaste a este profesional.",
+    "viewProfessionalAriaLabel": "Ver el perfil de {{name}}",
+    "cancelledByUser": "Cancelada por ti",
+    "cancelledByProfessional": "Cancelada por el profesional",
+    "cancellationReasonLabel": "Motivo: {{reason}}"
+  },
   "userProfile": {
     "title": "Mis datos",
     "loadingMessage": "Cargando tus datos...",
