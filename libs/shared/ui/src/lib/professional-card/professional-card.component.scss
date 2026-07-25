@@ -11,13 +11,29 @@
 .professional-card__badge {
   position: absolute;
   top: 8px;
-  right: 8px;
+  left: 8px;
   z-index: 1;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--mat-sys-tertiary-container);
   color: var(--mat-sys-on-tertiary-container);
   font-size: 0.8rem;
+}
+
+// Estrela de favorito (client-app, User) — canto superior direito, sobre a foto. Ausente quando
+// ProfessionalCardViewModel.isFavorite é undefined (professional-portal pré-visualizando o próprio
+// perfil, ver professional-card.component.ts).
+.professional-card__favorite {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  background: rgb(0 0 0 / 35%);
+  color: white;
+
+  &:hover {
+    background: rgb(0 0 0 / 50%);
+  }
 }
 
 .professional-card__photo {

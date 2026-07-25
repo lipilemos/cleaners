@@ -39,10 +39,14 @@ export class StarRatingComponent {
   }
 
   protected starIcon(position: number): string {
-    const state = this.starState(position);
-    if (state === 'full') return 'star';
-    if (state === 'half') return 'star_half';
-    return 'star_outline';
+    return this.starState(position) === 'half' ? 'star_half' : 'star';
+  }
+
+  // 'full' e 'empty' usam o mesmo ícone 'star' (mesmo traço/geometria) e se diferenciam só pelo
+  // eixo variável FILL (ver star-rating.component.scss) — não pelo nome do ícone (evita depender de
+  // 'star_outline', cujo traço nem sempre é visualmente distinguível de 'star' com FILL padrão).
+  protected starFilled(position: number): boolean {
+    return this.starState(position) !== 'empty';
   }
 
   protected select(position: number): void {

@@ -8,7 +8,11 @@
 >
   @for (position of starPositions(); track position) {
     @if (readonly()) {
-      <span class="star-rating__star" aria-hidden="true">
+      <span
+        class="star-rating__star"
+        [class.star-rating__star--filled]="starFilled(position)"
+        aria-hidden="true"
+      >
         <mat-icon fontSet="material-symbols-outlined">{{
           starIcon(position)
         }}</mat-icon>
@@ -17,6 +21,7 @@
       <button
         type="button"
         class="star-rating__star"
+        [class.star-rating__star--filled]="starFilled(position)"
         role="radio"
         [attr.aria-checked]="position === value()"
         [attr.aria-label]="

@@ -5,6 +5,25 @@
     }}</span>
   }
 
+  @if (professional().isFavorite !== undefined) {
+    <button
+      mat-icon-button
+      type="button"
+      class="professional-card__favorite"
+      [attr.aria-label]="
+        (professional().isFavorite
+          ? 'professionalCard.unfavoriteButtonLabel'
+          : 'professionalCard.favoriteButtonLabel'
+        ) | transloco
+      "
+      (click)="toggleFavorite($event)"
+    >
+      <mat-icon>{{
+        professional().isFavorite ? 'star' : 'star_border'
+      }}</mat-icon>
+    </button>
+  }
+
   @if (professional().photoUrl) {
     <img
       class="professional-card__photo"

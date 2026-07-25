@@ -6,6 +6,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
+    // Reserva espaço para o botão hambúrguer fixo (.app-shell__menu-trigger em app.scss),
+    // que fica sobre o canto superior esquerdo e cobria o início do primeiro link.
+    margin-left: 56px;
   }
 
   &__link--active {

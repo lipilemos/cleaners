@@ -3,6 +3,8 @@ export * from './lib/booking-status-hub/booking-status.event';
 export * from './lib/bookings/booking.dto';
 export * from './lib/bookings/bookings.service';
 export * from './lib/calendar-mcp/calendar-mcp.service';
+export * from './lib/favorites/favorite.dto';
+export * from './lib/favorites/favorites.service';
 export * from './lib/professional-profile/professional-profile.dto';
 export * from './lib/professional-profile/professional-profile.service';
 export * from './lib/professionals/professional.dto';

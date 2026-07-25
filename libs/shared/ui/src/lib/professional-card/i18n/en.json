@@ -3,5 +3,7 @@
   "distanceLabel": "{{distance}} km away",
   "cityLabel": "{{city}}, {{state}}",
   "servicesAriaLabel": "Offered services",
-  "reviewCountLabel": "{{count}} reviews"
+  "reviewCountLabel": "{{count}} reviews",
+  "favoriteButtonLabel": "Favorite professional",
+  "unfavoriteButtonLabel": "Remove from favorites"
 }
