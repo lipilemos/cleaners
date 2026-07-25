@@ -18,7 +18,12 @@
     "cardSelectAriaLabel": "Ver perfil de {{name}}",
     "searchLabel": "Buscar por nome ou cidade",
     "searchClearAriaLabel": "Limpar busca",
-    "noSearchResultsState": "Nenhum profissional encontrado para essa busca."
+    "noSearchResultsState": "Nenhum profissional encontrado para essa busca.",
+    "favoritesTitle": "Seus favoritos",
+    "favoritesLoadError": "Não foi possível carregar seus favoritos.",
+    "noFavoritesState": "Você ainda não tem profissionais favoritos. Toque na estrela de um card para favoritar.",
+    "nearbyTitle": "Perto de você",
+    "searchResultsTitle": "Resultados para \"{{term}}\""
   },
   "professionalDetail": {
     "loadingMessage": "Carregando perfil do profissional...",

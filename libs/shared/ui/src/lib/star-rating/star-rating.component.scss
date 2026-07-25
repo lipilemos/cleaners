@@ -21,6 +21,14 @@
     font-size: 22px;
     width: 22px;
     height: 22px;
+    // FILL 0 = contorno vazio. Precisa da fonte carregada com o eixo variável FILL disponível
+    // (ver index.html de cada app), senão o Google Fonts serve uma instância estática com FILL
+    // fixo e cheio/vazio ficam visualmente iguais.
+    font-variation-settings: 'FILL' 0;
+  }
+
+  &--filled mat-icon {
+    font-variation-settings: 'FILL' 1;
   }
 
   .star-rating--interactive & {

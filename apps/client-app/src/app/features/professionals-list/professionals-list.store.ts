@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { ProfessionalsService } from '@cleaners/data-access';
 import { ProfessionalSummary } from '@cleaners/models';
 import { Subject, catchError, of, switchMap, tap } from 'rxjs';
+import { FavoritesStore } from '../../core/favorites/favorites.store';
 import { LocationStore } from '../../core/location/location.store';
 import { ReverseGeocodingService } from '../../core/geolocation/reverse-geocoding.service';
 import { toProfessionalCardViewModel } from './professionals-list.mapper';
@@ -17,6 +18,7 @@ export class ProfessionalsListStore {
   private readonly professionalsService = inject(ProfessionalsService);
   private readonly locationStore = inject(LocationStore);
   private readonly reverseGeocodingService = inject(ReverseGeocodingService);
+  private readonly favoritesStore = inject(FavoritesStore);
 
   private readonly _city = signal<string | null>(null);
   private readonly _searchTerm = signal('');
@@ -32,7 +34,10 @@ export class ProfessionalsListStore {
 
   readonly professionals = computed(() =>
     this._professionals().map((professional) =>
-      toProfessionalCardViewModel(professional),
+      toProfessionalCardViewModel(
+        professional,
+        this.favoritesStore.isFavorite(professional.id),
+      ),
     ),
   );
 
@@ -43,7 +48,22 @@ export class ProfessionalsListStore {
     () => this._searchTerm().trim().length > 0,
   );
 
+  // Seção "Seus favoritos" (CLAUDE.md secao 5.1) — independente da geolocalização/busca acima, sempre
+  // todos os favoritos do User, sempre isFavorite: true (é literalmente a lista de favoritos).
+  readonly favoriteProfessionals = computed(() =>
+    this.favoritesStore
+      .professionals()
+      .map((professional) => toProfessionalCardViewModel(professional, true)),
+  );
+  readonly hasFavorites = computed(
+    () => this.favoriteProfessionals().length > 0,
+  );
+  readonly favoritesLoading = this.favoritesStore.loading;
+  readonly favoritesError = this.favoritesStore.error;
+
   constructor() {
+    this.favoritesStore.load();
+
     this.query$
       .pipe(
         tap(() => {
@@ -107,6 +127,18 @@ export class ProfessionalsListStore {
       this.query$.next(effectiveTerm);
     } else {
       this.resolveLocationAndSearch();
+    }
+  }
+
+  // Acha o ProfessionalSummary em qualquer uma das duas listas em memória (nunca refaz uma chamada só
+  // para favoritar/desfavoritar) e delega o toggle otimista ao FavoritesStore.
+  toggleFavorite(professionalId: string): void {
+    const summary =
+      this._professionals().find((p) => p.id === professionalId) ??
+      this.favoritesStore.professionals().find((p) => p.id === professionalId);
+
+    if (summary) {
+      this.favoritesStore.toggle(summary);
     }
   }
 }

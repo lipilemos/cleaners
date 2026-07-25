@@ -13,4 +13,7 @@ export interface ProfessionalCardViewModel {
   // Exibidos como alternativa quando distanceKm ainda não está disponível (ver comentário acima).
   readonly city: string;
   readonly state: string;
+  // Ausente = sem ação de favorito (professional-portal reaproveitando o card para pré-visualizar o
+  // próprio perfil — só o User favorita, CLAUDE.md secao 5.1); presente = mostra a estrela.
+  readonly isFavorite?: boolean;
 }

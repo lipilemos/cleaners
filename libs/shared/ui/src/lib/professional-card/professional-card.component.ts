@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,6 +18,7 @@ import { ProfessionalCardViewModel } from './professional-card.view-model';
   selector: 'app-professional-card',
   standalone: true,
   imports: [
+    MatButtonModule,
     MatCardModule,
     MatChipsModule,
     MatIconModule,
@@ -25,4 +32,15 @@ import { ProfessionalCardViewModel } from './professional-card.view-model';
 })
 export class ProfessionalCardComponent {
   readonly professional = input.required<ProfessionalCardViewModel>();
+
+  // Emitido só pelo clique na estrela — nunca pelo card inteiro (esse já navega ao detalhe via o
+  // <button> que envolve <app-professional-card> em professionals-list.component.html).
+  readonly favoriteToggle = output<void>();
+
+  // O card fica dentro de um <button> de navegação no container (professionals-list) — sem
+  // stopPropagation, clicar na estrela também dispararia a navegação para o detalhe.
+  protected toggleFavorite(event: MouseEvent): void {
+    event.stopPropagation();
+    this.favoriteToggle.emit();
+  }
 }

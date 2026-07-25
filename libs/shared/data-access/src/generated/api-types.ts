@@ -558,6 +558,101 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/favorites': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProfessionalSummaryDto'][];
+            'application/json': components['schemas']['ProfessionalSummaryDto'][];
+            'text/json': components['schemas']['ProfessionalSummaryDto'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['FavoriteProfessionalRequestDto'];
+          'text/json': components['schemas']['FavoriteProfessionalRequestDto'];
+          'application/*+json': components['schemas']['FavoriteProfessionalRequestDto'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/favorites/{professionalId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          professionalId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me': {
     parameters: {
       query?: never;
@@ -1182,6 +1277,10 @@ export interface components {
       currency: string;
       /** Format: int32 */
       durationMinutes: number | string;
+    };
+    FavoriteProfessionalRequestDto: {
+      /** Format: uuid */
+      professionalId: string;
     };
     /** Format: binary */
     IFormFile: string;
