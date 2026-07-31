@@ -134,20 +134,22 @@
       } @else {
         <div class="professionals-list__grid">
           @for (professional of store.professionals(); track professional.id) {
-            <button
-              type="button"
+            <div
               class="professionals-list__card-button"
+              role="link"
+              tabindex="0"
               [attr.aria-label]="
                 'professionalsList.cardSelectAriaLabel'
                   | transloco: { name: professional.name }
               "
               (click)="openProfessional(professional)"
+              (keydown.enter)="openProfessional(professional)"
             >
               <app-professional-card
                 [professional]="professional"
                 (favoriteToggle)="store.toggleFavorite(professional.id)"
               />
-            </button>
+            </div>
           }
         </div>
       }
@@ -174,20 +176,22 @@
             professional of store.favoriteProfessionals();
             track professional.id
           ) {
-            <button
-              type="button"
+            <div
               class="professionals-list__card-button"
+              role="link"
+              tabindex="0"
               [attr.aria-label]="
                 'professionalsList.cardSelectAriaLabel'
                   | transloco: { name: professional.name }
               "
               (click)="openProfessional(professional)"
+              (keydown.enter)="openProfessional(professional)"
             >
               <app-professional-card
                 [professional]="professional"
                 (favoriteToggle)="store.toggleFavorite(professional.id)"
               />
-            </button>
+            </div>
           }
         </div>
       }

@@ -18,12 +18,20 @@ export class LanguageStore {
 
   constructor() {
     this.transloco.setActiveLang(this.current());
+    this.syncDocumentLang(this.current());
   }
 
   setLanguage(lang: SupportedLanguage): void {
     this.transloco.setActiveLang(lang);
     localStorage.setItem(STORAGE_KEY, lang);
     this.current.set(lang);
+    this.syncDocumentLang(lang);
+  }
+
+  // WCAG 3.1.1 (Language of Page): o leitor de tela usa o `lang` do <html> para escolher pronúncia —
+  // sem isso, trocar para en/es em runtime deixa o documento declarado como pt-BR indefinidamente.
+  private syncDocumentLang(lang: SupportedLanguage): void {
+    document.documentElement.lang = lang;
   }
 
   private readInitialLanguage(): SupportedLanguage {

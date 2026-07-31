@@ -58,8 +58,10 @@
   }
 }
 
+// role="link" em vez de <button>: o card precisa envolver o botão de favoritar
+// (professional-card.component.html), e um <button>/<a href> real não pode conter outro elemento
+// interativo como descendente (conteúdo inválido em HTML5) — ver angular-code-reviewer/T35.
 .professionals-list__card-button {
-  all: unset;
   cursor: pointer;
   display: block;
 
