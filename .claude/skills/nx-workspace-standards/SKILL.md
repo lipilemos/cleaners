@@ -52,7 +52,6 @@ Pipeline mínimo antes de permitir merge:
 
 1. `nx affected --target=test`
 2. `nx affected --target=build`
-3. (opcional, quando e2e existir) `nx affected --target=e2e`
 
 Usar `nx affected` com base no commit de merge da branch alvo, não rodar os quatro apps/libs inteiros a cada PR pequeno.
 
