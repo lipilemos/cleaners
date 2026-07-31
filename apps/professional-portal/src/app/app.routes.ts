@@ -42,6 +42,12 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'leads',
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/leads/leads.routes').then((m) => m.leadsRoutes),
+  },
+  {
     path: 'reviews-received',
     canActivate: [authGuard],
     loadChildren: () =>

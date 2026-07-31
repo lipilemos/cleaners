@@ -653,6 +653,179 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/leads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LeadDto'][];
+            'application/json': components['schemas']['LeadDto'][];
+            'text/json': components['schemas']['LeadDto'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateLeadRequestDto'];
+          'text/json': components['schemas']['CreateLeadRequestDto'];
+          'application/*+json': components['schemas']['CreateLeadRequestDto'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LeadDto'];
+            'application/json': components['schemas']['LeadDto'];
+            'text/json': components['schemas']['LeadDto'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/leads/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateLeadRequestDto'];
+          'text/json': components['schemas']['UpdateLeadRequestDto'];
+          'application/*+json': components['schemas']['UpdateLeadRequestDto'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LeadDto'];
+            'application/json': components['schemas']['LeadDto'];
+            'text/json': components['schemas']['LeadDto'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/leads/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateLeadStatusRequestDto'];
+          'text/json': components['schemas']['UpdateLeadStatusRequestDto'];
+          'application/*+json': components['schemas']['UpdateLeadStatusRequestDto'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LeadDto'];
+            'application/json': components['schemas']['LeadDto'];
+            'text/json': components['schemas']['LeadDto'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me': {
     parameters: {
       query?: never;
@@ -1260,6 +1433,13 @@ export interface components {
       /** Format: uuid */
       requestId: string;
     };
+    CreateLeadRequestDto: {
+      contactName: string;
+      contactPhone: string;
+      message: null | string;
+      city: null | string;
+      source: string;
+    };
     CreateReviewRequestDto: {
       /** Format: uuid */
       professionalId: string;
@@ -1284,6 +1464,20 @@ export interface components {
     };
     /** Format: binary */
     IFormFile: string;
+    LeadDto: {
+      /** Format: uuid */
+      id: string;
+      contactName: string;
+      contactPhone: string;
+      message: null | string;
+      city: null | string;
+      source: string;
+      status: string;
+      /** Format: uuid */
+      bookingId: null | string;
+      /** Format: date-time */
+      createdAt: string;
+    };
     LoginRequestDto: {
       email: string;
       password: string;
@@ -1390,6 +1584,18 @@ export interface components {
       startAt: string;
       /** Format: date-time */
       endAt: string;
+    };
+    UpdateLeadRequestDto: {
+      contactName: string;
+      contactPhone: string;
+      message: null | string;
+      city: null | string;
+      source: string;
+      /** Format: uuid */
+      bookingId: null | string;
+    };
+    UpdateLeadStatusRequestDto: {
+      status: string;
     };
     UpdateProfessionalAccountDataRequestDto: {
       name: string;

@@ -1,0 +1,71 @@
+<h2 mat-dialog-title>
+  {{
+    (data.mode === 'edit' ? 'leads.form.editTitle' : 'leads.form.createTitle')
+      | transloco
+  }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="lead-form-dialog__content">
+    <mat-form-field>
+      <mat-label>{{ 'leads.form.contactNameLabel' | transloco }}</mat-label>
+      <input matInput formControlName="contactName" />
+      <app-form-field-error [control]="form.controls.contactName" />
+    </mat-form-field>
+
+    <app-phone-input
+      [labelKey]="'leads.form.contactPhoneLabel'"
+      formControlName="contactPhone"
+    />
+
+    <mat-form-field>
+      <mat-label>{{ 'leads.form.messageLabel' | transloco }}</mat-label>
+      <textarea matInput rows="3" formControlName="message"></textarea>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'leads.form.cityLabel' | transloco }}</mat-label>
+      <input matInput formControlName="city" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'leads.form.sourceLabel' | transloco }}</mat-label>
+      <mat-select formControlName="source">
+        @for (source of sources; track source) {
+          <mat-option [value]="source">
+            {{ sourceLabelKey(source) | transloco }}
+          </mat-option>
+        }
+      </mat-select>
+      <app-form-field-error [control]="form.controls.source" />
+    </mat-form-field>
+
+    @if (data.mode === 'edit') {
+      <mat-form-field>
+        <mat-label>{{ 'leads.form.bookingLabel' | transloco }}</mat-label>
+        <mat-select formControlName="bookingId">
+          <mat-option [value]="null">
+            {{ 'leads.form.noBookingOption' | transloco }}
+          </mat-option>
+          @for (booking of data.bookingOptions; track booking.id) {
+            <mat-option [value]="booking.id">
+              {{
+                booking.startAt
+                  | translocoDate: { dateStyle: 'medium', timeStyle: 'short' }
+              }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">
+      {{ 'leads.form.cancelButton' | transloco }}
+    </button>
+    <button mat-flat-button type="submit" color="primary">
+      {{ 'leads.form.saveButton' | transloco }}
+    </button>
+  </mat-dialog-actions>
+</form>

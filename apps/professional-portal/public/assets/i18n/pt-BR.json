@@ -13,6 +13,7 @@
   "portalToolbar": {
     "availabilityLink": "Disponibilidade",
     "incomingBookingsLink": "Pedidos recebidos",
+    "leadsLink": "Contatos",
     "reviewsReceivedLink": "Avaliações",
     "professionalProfileLink": "Meu perfil"
   },
@@ -131,5 +132,46 @@
     "editDialogTitle": "Editar serviço",
     "updateErrorMessage": "Não foi possível salvar as alterações deste serviço. Tente novamente.",
     "removeErrorMessage": "Não foi possível remover este serviço. Tente novamente."
+  },
+  "leads": {
+    "title": "Contatos",
+    "newLeadButton": "Novo contato",
+    "emptyColumn": "Nenhum contato nesta coluna",
+    "loadErrorMessage": "Não foi possível carregar seus contatos.",
+    "createErrorMessage": "Não foi possível criar o contato.",
+    "updateErrorMessage": "Não foi possível salvar as alterações.",
+    "updateConflictErrorMessage": "Este agendamento já está vinculado a outro contato.",
+    "deleteErrorMessage": "Não foi possível excluir o contato.",
+    "moveErrorMessage": "Não foi possível mover o contato.",
+    "callButtonAriaLabel": "Ligar para {{name}}",
+    "linkedToBookingLabel": "Vinculado a um agendamento",
+    "editButtonAriaLabel": "Editar contato",
+    "deleteButtonAriaLabel": "Excluir contato",
+    "column": {
+      "new": "Novo",
+      "inConversation": "Em conversa",
+      "scheduled": "Agendado",
+      "converted": "Convertido",
+      "lost": "Perdido"
+    },
+    "source": {
+      "landingPage": "Landing page",
+      "adSite": "Site de anúncios",
+      "form": "Formulário",
+      "clientPortal": "Portal do usuário"
+    },
+    "form": {
+      "createTitle": "Novo contato",
+      "editTitle": "Editar contato",
+      "contactNameLabel": "Nome do contato",
+      "contactPhoneLabel": "Telefone",
+      "messageLabel": "Mensagem / observação",
+      "cityLabel": "Cidade",
+      "sourceLabel": "Canal de origem",
+      "bookingLabel": "Vincular a um agendamento",
+      "noBookingOption": "Nenhum",
+      "saveButton": "Salvar",
+      "cancelButton": "Cancelar"
+    }
   }
 }
