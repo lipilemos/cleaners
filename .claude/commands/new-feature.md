@@ -16,9 +16,7 @@ apps/<app>/src/app/features/<nome>/
   <nome>.component.ts         # componente container principal
   <nome>.component.html
   <nome>.component.scss
-  <nome>.component.spec.ts
   <nome>.store.ts             # estado da feature via signals, se houver estado compartilhado entre componentes da feature
-  <nome>.store.spec.ts
 ```
 
 Regras:

@@ -13,6 +13,7 @@
   "portalToolbar": {
     "availabilityLink": "Disponibilidad",
     "incomingBookingsLink": "Pedidos recibidos",
+    "leadsLink": "Contactos",
     "reviewsReceivedLink": "Reseñas",
     "professionalProfileLink": "Mi perfil"
   },
@@ -131,5 +132,46 @@
     "editDialogTitle": "Editar servicio",
     "updateErrorMessage": "No pudimos guardar los cambios de este servicio. Inténtalo de nuevo.",
     "removeErrorMessage": "No pudimos eliminar este servicio. Inténtalo de nuevo."
+  },
+  "leads": {
+    "title": "Contactos",
+    "newLeadButton": "Nuevo contacto",
+    "emptyColumn": "Ningún contacto en esta columna",
+    "loadErrorMessage": "No pudimos cargar tus contactos.",
+    "createErrorMessage": "No pudimos crear el contacto.",
+    "updateErrorMessage": "No pudimos guardar los cambios.",
+    "updateConflictErrorMessage": "Esta cita ya está vinculada a otro contacto.",
+    "deleteErrorMessage": "No pudimos eliminar el contacto.",
+    "moveErrorMessage": "No pudimos mover el contacto.",
+    "callButtonAriaLabel": "Llamar a {{name}}",
+    "linkedToBookingLabel": "Vinculado a una reserva",
+    "editButtonAriaLabel": "Editar contacto",
+    "deleteButtonAriaLabel": "Eliminar contacto",
+    "column": {
+      "new": "Nuevo",
+      "inConversation": "En conversación",
+      "scheduled": "Agendado",
+      "converted": "Convertido",
+      "lost": "Perdido"
+    },
+    "source": {
+      "landingPage": "Landing page",
+      "adSite": "Sitio de anuncios",
+      "form": "Formulario",
+      "clientPortal": "Portal del usuario"
+    },
+    "form": {
+      "createTitle": "Nuevo contacto",
+      "editTitle": "Editar contacto",
+      "contactNameLabel": "Nombre del contacto",
+      "contactPhoneLabel": "Teléfono",
+      "messageLabel": "Mensaje / nota",
+      "cityLabel": "Ciudad",
+      "sourceLabel": "Canal de origen",
+      "bookingLabel": "Vincular a una reserva",
+      "noBookingOption": "Ninguno",
+      "saveButton": "Guardar",
+      "cancelButton": "Cancelar"
+    }
   }
 }

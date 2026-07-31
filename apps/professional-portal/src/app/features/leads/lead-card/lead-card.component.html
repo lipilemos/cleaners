@@ -1,0 +1,63 @@
+<mat-card appearance="outlined" class="lead-card">
+  <mat-card-content>
+    <div class="lead-card__header">
+      <h3 class="lead-card__contact-name">{{ lead().contactName }}</h3>
+
+      @if (lead().bookingId) {
+        <mat-icon
+          class="lead-card__linked-icon"
+          [attr.aria-label]="'leads.linkedToBookingLabel' | transloco"
+          [title]="'leads.linkedToBookingLabel' | transloco"
+        >
+          event_available
+        </mat-icon>
+      }
+    </div>
+
+    <span class="lead-card__source-badge">
+      {{ sourceKey(lead().source) | transloco }}
+    </span>
+
+    <a
+      mat-stroked-button
+      type="button"
+      class="lead-card__phone-link"
+      [href]="telHref(lead().contactPhone)"
+      [attr.aria-label]="
+        'leads.callButtonAriaLabel' | transloco: { name: lead().contactName }
+      "
+    >
+      <mat-icon>call</mat-icon>
+      {{ lead().contactPhone }}
+    </a>
+
+    @if (lead().city; as city) {
+      <p class="lead-card__city">{{ city }}</p>
+    }
+
+    @if (lead().message; as message) {
+      <p class="lead-card__message">{{ message }}</p>
+    }
+  </mat-card-content>
+
+  <mat-card-actions class="lead-card__actions">
+    <button
+      mat-icon-button
+      type="button"
+      [disabled]="processing()"
+      [attr.aria-label]="'leads.editButtonAriaLabel' | transloco"
+      (click)="edit.emit()"
+    >
+      <mat-icon>edit</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      [disabled]="processing()"
+      [attr.aria-label]="'leads.deleteButtonAriaLabel' | transloco"
+      (click)="delete.emit()"
+    >
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>

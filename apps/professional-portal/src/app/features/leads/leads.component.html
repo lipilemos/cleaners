@@ -1,0 +1,49 @@
+<app-portal-toolbar />
+
+<div class="leads-page">
+  <div class="leads-page__header">
+    <h1>{{ 'leads.title' | transloco }}</h1>
+    <button
+      mat-raised-button
+      color="primary"
+      type="button"
+      (click)="openCreate()"
+    >
+      <mat-icon>add</mat-icon>
+      {{ 'leads.newLeadButton' | transloco }}
+    </button>
+  </div>
+
+  @if (store.actionErrorKey(); as errorKey) {
+    <p class="leads-page__error" role="alert">{{ errorKey | transloco }}</p>
+  }
+
+  <div class="leads-board" cdkDropListGroup>
+    @for (column of columns; track column.status) {
+      <div class="leads-board__column">
+        <h2>{{ column.titleKey | transloco }} ({{ column.leads().length }})</h2>
+        <div
+          class="leads-board__column-body"
+          cdkDropList
+          [cdkDropListData]="column.leads()"
+          (cdkDropListDropped)="onDrop($event, column.status)"
+        >
+          @for (lead of column.leads(); track lead.id) {
+            <app-lead-card
+              [lead]="lead"
+              [processing]="store.isProcessing(lead.id)"
+              (edit)="openEdit(lead)"
+              (delete)="onDelete(lead)"
+              cdkDrag
+              [cdkDragData]="lead"
+            />
+          } @empty {
+            <p class="leads-board__empty">
+              {{ 'leads.emptyColumn' | transloco }}
+            </p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

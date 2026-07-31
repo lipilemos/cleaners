@@ -13,6 +13,7 @@
   "portalToolbar": {
     "availabilityLink": "Availability",
     "incomingBookingsLink": "Incoming bookings",
+    "leadsLink": "Contacts",
     "reviewsReceivedLink": "Reviews",
     "professionalProfileLink": "My profile"
   },
@@ -131,5 +132,46 @@
     "editDialogTitle": "Edit service",
     "updateErrorMessage": "We couldn't save the changes to this service. Please try again.",
     "removeErrorMessage": "We couldn't remove this service. Please try again."
+  },
+  "leads": {
+    "title": "Contacts",
+    "newLeadButton": "New contact",
+    "emptyColumn": "No contacts in this column",
+    "loadErrorMessage": "We couldn't load your contacts.",
+    "createErrorMessage": "We couldn't create the contact.",
+    "updateErrorMessage": "We couldn't save the changes.",
+    "updateConflictErrorMessage": "This booking is already linked to another contact.",
+    "deleteErrorMessage": "We couldn't delete the contact.",
+    "moveErrorMessage": "We couldn't move the contact.",
+    "callButtonAriaLabel": "Call {{name}}",
+    "linkedToBookingLabel": "Linked to a booking",
+    "editButtonAriaLabel": "Edit contact",
+    "deleteButtonAriaLabel": "Delete contact",
+    "column": {
+      "new": "New",
+      "inConversation": "In conversation",
+      "scheduled": "Scheduled",
+      "converted": "Converted",
+      "lost": "Lost"
+    },
+    "source": {
+      "landingPage": "Landing page",
+      "adSite": "Ad site",
+      "form": "Form",
+      "clientPortal": "Client portal"
+    },
+    "form": {
+      "createTitle": "New contact",
+      "editTitle": "Edit contact",
+      "contactNameLabel": "Contact name",
+      "contactPhoneLabel": "Phone",
+      "messageLabel": "Message / note",
+      "cityLabel": "City",
+      "sourceLabel": "Source channel",
+      "bookingLabel": "Link to a booking",
+      "noBookingOption": "None",
+      "saveButton": "Save",
+      "cancelButton": "Cancel"
+    }
   }
 }

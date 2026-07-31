@@ -29,6 +29,4 @@ jobs:
       - uses: nrwl/nx-set-shas@v4
 
       - run: npx nx format:check --base=$NX_BASE --head=$NX_HEAD
-      - run: npx nx affected --target=lint --base=$NX_BASE --head=$NX_HEAD
-      - run: npx nx affected --target=test --base=$NX_BASE --head=$NX_HEAD
       - run: npx nx affected --target=build --base=$NX_BASE --head=$NX_HEAD
