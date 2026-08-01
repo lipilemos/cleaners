@@ -1,0 +1,47 @@
+<h2 mat-dialog-title>{{ 'leads.scheduleDialog.title' | transloco }}</h2>
+
+<mat-dialog-content class="schedule-lead-visit-dialog__content">
+  @if (loading()) {
+    <div class="schedule-lead-visit-dialog__state" role="status">
+      <mat-progress-spinner mode="indeterminate" diameter="32" />
+    </div>
+  } @else if (slots().length === 0) {
+    <p>{{ 'leads.scheduleDialog.emptyState' | transloco }}</p>
+  } @else {
+    <mat-radio-group
+      [value]="selectedSlot()"
+      (change)="selectSlot($event.value)"
+      class="schedule-lead-visit-dialog__slots"
+      [attr.aria-label]="'leads.scheduleDialog.title' | transloco"
+    >
+      @for (dayKey of dayKeys(); track dayKey; let first = $first) {
+        @if (!first) {
+          <mat-divider />
+        }
+        @for (slot of slotsByDayKey().get(dayKey); track slot.startAt) {
+          <mat-radio-button [value]="slot">
+            {{
+              slot.startAt
+                | translocoDate: { dateStyle: 'medium', timeStyle: 'short' }
+            }}
+          </mat-radio-button>
+        }
+      }
+    </mat-radio-group>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">
+    {{ 'leads.scheduleDialog.cancelButton' | transloco }}
+  </button>
+  <button
+    mat-flat-button
+    type="button"
+    color="primary"
+    [disabled]="!selectedSlot()"
+    (click)="confirm()"
+  >
+    {{ 'leads.scheduleDialog.confirmButton' | transloco }}
+  </button>
+</mat-dialog-actions>

@@ -18,8 +18,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { WeekDay, WeeklyAvailabilityRule } from '@cleaners/models';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { NotificationsService } from '../../core/notifications/notifications.service';
-import { PortalToolbarComponent } from '../../core/shell/portal-toolbar/portal-toolbar.component';
+import { NotificationsService } from '../../../core/notifications/notifications.service';
 import { timeRangeValidator } from './availability-time-range.validator';
 import { AvailabilityStore, DISPLAY_DAY_ORDER } from './availability.store';
 
@@ -43,7 +42,8 @@ const DAY_LABEL_KEYS: Record<WeekDay, string> = {
   6: 'availability.days.saturday',
 };
 
-// Container da feature `availability` (T27, ver skill google-calendar-mcp-scheduling): conecta a
+// Aba "Disponibilidade" de professional-profile (mesmo padrão de PersonalDataComponent: subcomponente
+// self-contido, sem toolbar/título próprios — quem renderiza é o mat-tab do container). Conecta a
 // Google Agenda do profissional e define as regras semanais de disponibilidade. Toda decisão de
 // disponibilidade real continua vindo do backend/MCP (CLAUDE.md secao 1.1) — este form só edita a
 // preferência armazenada.
@@ -58,7 +58,6 @@ const DAY_LABEL_KEYS: Record<WeekDay, string> = {
     MatInputModule,
     MatProgressSpinnerModule,
     MatSlideToggleModule,
-    PortalToolbarComponent,
     TranslocoPipe,
   ],
   templateUrl: './availability.component.html',

@@ -6,6 +6,8 @@
   "profileLinkAriaLabel": "Ir a mi perfil",
   "bookingsLink": "Mis reservas",
   "bookingsLinkAriaLabel": "Ir a mis reservas",
+  "leadsLink": "Contactos",
+  "leadsLinkAriaLabel": "Ir a contactos",
   "logoutButton": "Cerrar sesión",
   "versionLabel": "Versión {{version}}"
 }

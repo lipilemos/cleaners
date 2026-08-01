@@ -1,0 +1,20 @@
+.schedule-lead-visit-dialog__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.schedule-lead-visit-dialog__state {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.schedule-lead-visit-dialog__slots {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}

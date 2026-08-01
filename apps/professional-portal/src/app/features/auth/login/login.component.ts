@@ -10,8 +10,8 @@ import { LoginFormComponent, LoginFormCredentials } from '@cleaners/ui';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ProfessionalAccount } from '../../../core/session/professional-account';
 
-// Rota pós-login do profissional — placeholder até a feature `availability` existir (Fase 5).
-const HOME_PATH = '/availability';
+// Rota pós-login do profissional — mesmo destino do redirect padrão do app (app.routes.ts).
+const HOME_PATH = '/incoming-bookings';
 
 // Login separado e independente do client-app (CLAUDE.md secao 1.2): mesmo endpoint /login da
 // API, mas fluxo/tela próprios do portal do profissional. O form em si (LoginFormComponent,

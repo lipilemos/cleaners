@@ -9,8 +9,16 @@
     margin-bottom: 16px;
   }
 
-  &__error {
-    color: var(--mat-sys-error, #dc2626);
+  &__tabs {
+    margin-top: 8px;
+  }
+}
+
+// O corpo da aba é gerado internamente pelo mat-tab-group (não pelo template deste componente), por
+// isso o espaçamento abaixo das abas só alcança esse DOM com ::ng-deep.
+:host ::ng-deep {
+  .leads-page__tabs .mat-mdc-tab-body-wrapper {
+    margin-top: 15px;
   }
 }
 
@@ -19,10 +27,16 @@
   gap: 16px;
   overflow-x: auto;
   padding-bottom: 8px;
+  // Garante que o alvo de drop de uma coluna vazia ocupe a altura inteira do quadro (não só o
+  // tamanho do texto "vazio"), senão soltar um card numa coluna sem nenhum item exige mirar bem no
+  // topo. O valor fixo aproxima o espaço já ocupado por toolbar/cabeçalho/abas acima do quadro.
+  min-height: calc(100vh - 220px);
 
   &__column {
     flex: 0 0 320px;
     min-width: 320px;
+    display: flex;
+    flex-direction: column;
 
     h2 {
       font-size: 1rem;
@@ -33,6 +47,7 @@
 
   &__column-body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 8px;
     min-height: 120px;
@@ -42,7 +57,7 @@
   }
 
   &__empty {
-    margin: 0;
+    margin: auto 0;
     padding: 8px 0;
     font-size: 0.875rem;
     text-align: center;

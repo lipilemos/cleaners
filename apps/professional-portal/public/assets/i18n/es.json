@@ -11,20 +11,19 @@
     "menuButtonAriaLabel": "Abrir menú"
   },
   "portalToolbar": {
-    "availabilityLink": "Disponibilidad",
     "incomingBookingsLink": "Pedidos recibidos",
-    "leadsLink": "Contactos",
+    "leadsLink": "Leads",
     "reviewsReceivedLink": "Reseñas",
     "professionalProfileLink": "Mi perfil"
   },
   "availability": {
-    "title": "Disponibilidad",
     "connectionTitle": "Google Calendar",
     "connectionLoadingMessage": "Comprobando la conexión con tu calendario...",
     "connectedMessage": "Tu Google Calendar está conectado.",
     "notConnectedMessage": "Tu Google Calendar aún no está conectado. Conéctalo para recibir pedidos de reserva.",
     "connectionLoadErrorMessage": "No pudimos comprobar la conexión con tu calendario.",
     "connectButton": "Conectar Google Calendar",
+    "reconnectButton": "Reconectar Google Calendar",
     "connectionStartErrorMessage": "No pudimos iniciar la conexión con Google Calendar. Inténtalo de nuevo.",
     "rulesTitle": "Días y horarios de trabajo",
     "rulesLoadingMessage": "Cargando tus reglas de disponibilidad...",
@@ -94,6 +93,7 @@
     "title": "Mi perfil",
     "personalDataTabLabel": "Mis datos",
     "servicesTabLabel": "Mis servicios",
+    "availabilityTabLabel": "Disponibilidad",
     "personalData": {
       "loadingMessage": "Cargando tus datos...",
       "loadErrorMessage": "No pudimos cargar tus datos.",
@@ -134,25 +134,39 @@
     "removeErrorMessage": "No pudimos eliminar este servicio. Inténtalo de nuevo."
   },
   "leads": {
-    "title": "Contactos",
-    "newLeadButton": "Nuevo contacto",
-    "emptyColumn": "Ningún contacto en esta columna",
-    "loadErrorMessage": "No pudimos cargar tus contactos.",
-    "createErrorMessage": "No pudimos crear el contacto.",
+    "title": "Leads",
+    "newLeadButton": "Nuevo lead",
+    "boardTabLabel": "Tablero",
+    "listTabLabel": "Lista",
+    "emptyColumn": "Ningún lead en esta columna",
+    "loadErrorMessage": "No pudimos cargar tus leads.",
+    "createErrorMessage": "No pudimos crear el lead.",
     "updateErrorMessage": "No pudimos guardar los cambios.",
-    "updateConflictErrorMessage": "Esta cita ya está vinculada a otro contacto.",
-    "deleteErrorMessage": "No pudimos eliminar el contacto.",
-    "moveErrorMessage": "No pudimos mover el contacto.",
+    "updateConflictErrorMessage": "Esta cita ya está vinculada a otro lead.",
+    "deleteErrorMessage": "No pudimos eliminar el lead.",
+    "moveErrorMessage": "No pudimos mover el lead.",
+    "moveRequiresBookingErrorMessage": "Agenda una visita o vincula una reserva a este lead antes de moverlo a Agendado.",
+    "confirmBookingErrorMessage": "No pudimos confirmar la reserva vinculada a este lead. Inténtalo de nuevo.",
     "callButtonAriaLabel": "Llamar a {{name}}",
     "linkedToBookingLabel": "Vinculado a una reserva",
-    "editButtonAriaLabel": "Editar contacto",
-    "deleteButtonAriaLabel": "Eliminar contacto",
+    "linkedToBookingPendingLabel": "Reserva pendiente de confirmación",
+    "editButtonAriaLabel": "Editar lead",
+    "deleteButtonAriaLabel": "Eliminar lead",
+    "scheduleButtonAriaLabel": "Agendar visita",
+    "scheduleErrorMessage": "No pudimos agendar la visita. El horario puede ya no estar disponible, o este lead ya fue agendado.",
+    "scheduleDialog": {
+      "title": "Agendar visita",
+      "emptyState": "No encontramos horarios libres en los próximos 14 días. Verifica si tu agenda está conectada en Disponibilidad.",
+      "confirmButton": "Confirmar",
+      "cancelButton": "Cancelar"
+    },
     "column": {
       "new": "Nuevo",
       "inConversation": "En conversación",
       "scheduled": "Agendado",
       "converted": "Convertido",
-      "lost": "Perdido"
+      "lost": "Perdido",
+      "discarded": "Descartado"
     },
     "source": {
       "landingPage": "Landing page",
@@ -161,8 +175,8 @@
       "clientPortal": "Portal del usuario"
     },
     "form": {
-      "createTitle": "Nuevo contacto",
-      "editTitle": "Editar contacto",
+      "createTitle": "Nuevo lead",
+      "editTitle": "Editar lead",
       "contactNameLabel": "Nombre del contacto",
       "contactPhoneLabel": "Teléfono",
       "messageLabel": "Mensaje / nota",
@@ -172,6 +186,29 @@
       "noBookingOption": "Ninguno",
       "saveButton": "Guardar",
       "cancelButton": "Cancelar"
+    },
+    "list": {
+      "noResultsState": "No se encontraron leads con los filtros aplicados.",
+      "actionsButtonAriaLabel": "Más acciones para {{name}}",
+      "callMenuItem": "Llamar",
+      "editMenuItem": "Editar",
+      "columns": {
+        "contactName": "Nombre",
+        "contactPhone": "Teléfono",
+        "city": "Ciudad",
+        "source": "Canal de origen",
+        "status": "Estado",
+        "createdAt": "Creado el"
+      },
+      "filters": {
+        "title": "Filtros",
+        "searchLabel": "Nombre del contacto",
+        "cityLabel": "Ciudad",
+        "sourceLabel": "Canal de origen",
+        "statusLabel": "Estado",
+        "allOption": "Todos",
+        "clearButton": "Limpiar filtros"
+      }
     }
   }
 }

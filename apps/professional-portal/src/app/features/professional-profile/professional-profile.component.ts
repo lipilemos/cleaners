@@ -19,6 +19,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { TranslocoCurrencyPipe } from '@jsverse/transloco-locale';
 import { NotificationsService } from '../../core/notifications/notifications.service';
 import { PortalToolbarComponent } from '../../core/shell/portal-toolbar/portal-toolbar.component';
+import { AvailabilityComponent } from './availability/availability.component';
 import { EditServiceDialogComponent } from './edit-service-dialog/edit-service-dialog.component';
 import { PersonalDataComponent } from './personal-data/personal-data.component';
 import { ProfessionalProfileStore } from './professional-profile.store';
@@ -33,9 +34,11 @@ const CURRENCY_LABEL_KEYS: Record<Currency, string> = {
   EUR: 'professionalProfile.currencies.eur',
 };
 
-// Container da feature `professional-profile`: duas abas (mesmo padrão de mat-tab-group de
-// incoming-bookings) — "Meus dados" (PersonalDataComponent, self-contido) e "Meus serviços" (T31: CRUD
-// simples dos serviços oferecidos pelo profissional logado, lógica deste componente/store). Edição de
+// Container da feature `professional-profile`: três abas (mesmo padrão de mat-tab-group de
+// incoming-bookings) — "Meus dados" (PersonalDataComponent, self-contido), "Meus serviços" (T31: CRUD
+// simples dos serviços oferecidos pelo profissional logado, lógica deste componente/store) e
+// "Disponibilidade" (AvailabilityComponent, self-contido — migrado da antiga feature/rota própria
+// `availability`, que não tem mais atalho no menu top; acesso passa a ser só por aqui). Edição de
 // serviço usa MatDialog (EditServiceDialogComponent) em vez de um form inline por linha — decisão de UI
 // para manter este componente enxuto e reaproveitar Material (CLAUDE.md secao 2).
 @Component({
@@ -50,6 +53,7 @@ const CURRENCY_LABEL_KEYS: Record<Currency, string> = {
     MatProgressSpinnerModule,
     MatSelectModule,
     MatTabsModule,
+    AvailabilityComponent,
     FormFieldErrorComponent,
     PersonalDataComponent,
     PortalToolbarComponent,

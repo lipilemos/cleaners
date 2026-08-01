@@ -1,0 +1,9 @@
+<mat-dialog-content class="alert-dialog__content">
+  <p>{{ data.messageKey | transloco }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" type="button" (click)="close()">
+    {{ 'common.okButton' | transloco }}
+  </button>
+</mat-dialog-actions>

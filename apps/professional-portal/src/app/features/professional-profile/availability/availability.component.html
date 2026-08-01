@@ -1,8 +1,4 @@
-<app-portal-toolbar />
-
 <div class="availability">
-  <h1>{{ 'availability.title' | transloco }}</h1>
-
   <mat-card appearance="outlined" class="availability__connection">
     <mat-card-header>
       <mat-card-title>{{
@@ -27,17 +23,19 @@
         <p role="alert">{{ errorKey | transloco }}</p>
       }
     </mat-card-content>
-    @if (!store.connectionLoading() && !store.isConnected()) {
+    @if (!store.connectionLoading()) {
       <mat-card-actions>
         <button
           mat-flat-button
           type="button"
-          color="primary"
+          [color]="store.isConnected() ? undefined : 'primary'"
           [disabled]="store.connecting()"
           (click)="connectCalendar()"
         >
           @if (store.connecting()) {
             {{ 'common.loading' | transloco }}
+          } @else if (store.isConnected()) {
+            {{ 'availability.reconnectButton' | transloco }}
           } @else {
             {{ 'availability.connectButton' | transloco }}
           }

@@ -6,6 +6,8 @@
   "profileLinkAriaLabel": "Ir para meu perfil",
   "bookingsLink": "Meus agendamentos",
   "bookingsLinkAriaLabel": "Ir para meus agendamentos",
+  "leadsLink": "Contatos",
+  "leadsLinkAriaLabel": "Ir para contatos",
   "logoutButton": "Sair",
   "versionLabel": "Versão {{version}}"
 }

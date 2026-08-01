@@ -62,20 +62,42 @@
     }
   }
 
+  &__calendar-layout {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+
+    @media (min-width: 900px) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
   &__calendar {
-    // Largura limitada: a tabela do mês do Material mantém células quadradas (altura de cada
-    // linha = largura/7), então a altura total escala junto com a largura.
+    // Mobile: largura cheia com teto razoável. Desktop: cresce para ocupar o espaço
+    // restante ao lado da lista (a tabela do mês mantém células quadradas — altura de
+    // cada linha = largura/7 — então a altura total escala junto com a largura).
     width: 100%;
-    max-width: 800px;
-    align-self: center;
+    max-width: 480px;
     border: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
     border-radius: 4px;
+
+    @media (min-width: 900px) {
+      flex: 1 1 0;
+      max-width: none;
+      align-self: flex-start;
+    }
   }
 
   &__calendar-day-panel {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
+
+    @media (min-width: 900px) {
+      flex: 0 0 420px;
+    }
 
     h2 {
       margin: 0;

@@ -1,4 +1,4 @@
-import { Lead, LeadSource, LeadStatus } from '@cleaners/models';
+import { BookingStatus, Lead, LeadSource, LeadStatus } from '@cleaners/models';
 import { components } from '../../generated/api-types';
 
 export type LeadDto = components['schemas']['LeadDto'];
@@ -23,6 +23,7 @@ const STATUS_MAP: Record<string, LeadStatus> = {
   Scheduled: 'scheduled',
   Converted: 'converted',
   Lost: 'lost',
+  Discarded: 'discarded',
 };
 
 const BACKEND_STATUS_MAP: Record<LeadStatus, string> = {
@@ -31,6 +32,7 @@ const BACKEND_STATUS_MAP: Record<LeadStatus, string> = {
   scheduled: 'Scheduled',
   converted: 'Converted',
   lost: 'Lost',
+  discarded: 'Discarded',
 };
 
 export function toLeadModel(dto: LeadDto): Lead {
@@ -43,6 +45,7 @@ export function toLeadModel(dto: LeadDto): Lead {
     source: fromBackendSource(dto.source),
     status: fromBackendStatus(dto.status),
     bookingId: dto.bookingId ?? undefined,
+    bookingStatus: (dto.bookingStatus as BookingStatus) ?? undefined,
     createdAt: dto.createdAt,
   };
 }

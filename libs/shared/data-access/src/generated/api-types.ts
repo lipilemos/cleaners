@@ -826,6 +826,51 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/leads/{id}/schedule': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['ScheduleLeadVisitRequestDto'];
+          'text/json': components['schemas']['ScheduleLeadVisitRequestDto'];
+          'application/*+json': components['schemas']['ScheduleLeadVisitRequestDto'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LeadDto'];
+            'application/json': components['schemas']['LeadDto'];
+            'text/json': components['schemas']['LeadDto'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/me': {
     parameters: {
       query?: never;
@@ -1385,8 +1430,8 @@ export interface components {
       name: string;
       phone: string;
       city: string;
-      state: string;
-      zipCode: string;
+      state: null | string;
+      zipCode: null | string;
       address: null | string;
       number: null | string;
       /** Format: double */
@@ -1396,7 +1441,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       /** Format: uuid */
-      userId: string;
+      userId: null | string;
       /** Format: uuid */
       professionalId: string;
       /** Format: date-time */
@@ -1475,6 +1520,7 @@ export interface components {
       status: string;
       /** Format: uuid */
       bookingId: null | string;
+      bookingStatus: null | string;
       /** Format: date-time */
       createdAt: string;
     };
@@ -1564,6 +1610,12 @@ export interface components {
       comment: string;
       /** Format: date-time */
       createdAt: string;
+    };
+    ScheduleLeadVisitRequestDto: {
+      /** Format: date-time */
+      startAt: string;
+      /** Format: date-time */
+      endAt: string;
     };
     ServiceDto: {
       /** Format: uuid */

@@ -13,3 +13,4 @@ export * from './lib/theme-toggle/theme-toggle.component';
 export * from './lib/language-switcher/language-switcher.component';
 export * from './lib/nav-drawer/nav-drawer.component';
 export * from './lib/cancel-reason-dialog/cancel-reason-dialog.component';
+export * from './lib/alert-dialog/alert-dialog.component';

@@ -41,41 +41,43 @@
             </span>
           </div>
 
-          <mat-calendar
-            class="incoming-bookings__calendar"
-            [startAt]="selectedDate()"
-            [selected]="selectedDate()"
-            [dateClass]="calendarDayClass"
-            (selectedChange)="onCalendarDaySelected($event)"
-          />
-
-          <div class="incoming-bookings__calendar-day-panel">
-            <h2>
-              {{ 'incomingBookings.calendarSelectedDayTitle' | transloco }}
-            </h2>
-            <p class="incoming-bookings__calendar-selected-date">
-              {{ selectedDate() | translocoDate: { dateStyle: 'full' } }}
-            </p>
-
-            @if (selectedDayBookings().length === 0) {
-              <p>
-                {{ 'incomingBookings.calendarEmptyDayMessage' | transloco }}
+          <div class="incoming-bookings__calendar-layout">
+            <div class="incoming-bookings__calendar-day-panel">
+              <h2>
+                {{ 'incomingBookings.calendarSelectedDayTitle' | transloco }}
+              </h2>
+              <p class="incoming-bookings__calendar-selected-date">
+                {{ selectedDate() | translocoDate: { dateStyle: 'full' } }}
               </p>
-            } @else {
-              <div class="incoming-bookings__list">
-                @for (booking of selectedDayBookings(); track booking.id) {
-                  <app-booking-card
-                    [booking]="booking"
-                    [processing]="store.isProcessing(booking.id)"
-                    [showStatusLabel]="true"
-                    [borderByStatus]="true"
-                    (accept)="accept(booking)"
-                    (reject)="reject(booking)"
-                    (complete)="complete(booking)"
-                  />
-                }
-              </div>
-            }
+
+              @if (selectedDayBookings().length === 0) {
+                <p>
+                  {{ 'incomingBookings.calendarEmptyDayMessage' | transloco }}
+                </p>
+              } @else {
+                <div class="incoming-bookings__list">
+                  @for (booking of selectedDayBookings(); track booking.id) {
+                    <app-booking-card
+                      [booking]="booking"
+                      [processing]="store.isProcessing(booking.id)"
+                      [showStatusLabel]="true"
+                      [borderByStatus]="true"
+                      (accept)="accept(booking)"
+                      (reject)="reject(booking)"
+                      (complete)="complete(booking)"
+                    />
+                  }
+                </div>
+              }
+            </div>
+
+            <mat-calendar
+              class="incoming-bookings__calendar"
+              [startAt]="selectedDate()"
+              [selected]="selectedDate()"
+              [dateClass]="calendarDayClass"
+              (selectedChange)="onCalendarDaySelected($event)"
+            />
           </div>
         </div>
       </mat-tab>

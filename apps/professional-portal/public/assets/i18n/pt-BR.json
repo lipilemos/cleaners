@@ -11,20 +11,19 @@
     "menuButtonAriaLabel": "Abrir menu"
   },
   "portalToolbar": {
-    "availabilityLink": "Disponibilidade",
     "incomingBookingsLink": "Pedidos recebidos",
     "leadsLink": "Contatos",
     "reviewsReceivedLink": "Avaliações",
     "professionalProfileLink": "Meu perfil"
   },
   "availability": {
-    "title": "Disponibilidade",
     "connectionTitle": "Google Agenda",
     "connectionLoadingMessage": "Verificando conexão com sua agenda...",
     "connectedMessage": "Sua Google Agenda está conectada.",
     "notConnectedMessage": "Sua Google Agenda ainda não está conectada. Conecte para receber pedidos de agendamento.",
     "connectionLoadErrorMessage": "Não foi possível verificar a conexão com sua agenda.",
     "connectButton": "Conectar Google Agenda",
+    "reconnectButton": "Reconectar Google Agenda",
     "connectionStartErrorMessage": "Não foi possível iniciar a conexão com o Google Agenda. Tente novamente.",
     "rulesTitle": "Dias e horários de trabalho",
     "rulesLoadingMessage": "Carregando suas regras de disponibilidade...",
@@ -94,6 +93,7 @@
     "title": "Meu perfil",
     "personalDataTabLabel": "Meus dados",
     "servicesTabLabel": "Meus serviços",
+    "availabilityTabLabel": "Disponibilidade",
     "personalData": {
       "loadingMessage": "Carregando seus dados...",
       "loadErrorMessage": "Não foi possível carregar seus dados.",
@@ -136,6 +136,8 @@
   "leads": {
     "title": "Contatos",
     "newLeadButton": "Novo contato",
+    "boardTabLabel": "Quadro",
+    "listTabLabel": "Lista",
     "emptyColumn": "Nenhum contato nesta coluna",
     "loadErrorMessage": "Não foi possível carregar seus contatos.",
     "createErrorMessage": "Não foi possível criar o contato.",
@@ -143,16 +145,28 @@
     "updateConflictErrorMessage": "Este agendamento já está vinculado a outro contato.",
     "deleteErrorMessage": "Não foi possível excluir o contato.",
     "moveErrorMessage": "Não foi possível mover o contato.",
+    "moveRequiresBookingErrorMessage": "Agende um horário ou vincule um agendamento a este contato antes de movê-lo para Agendado.",
+    "confirmBookingErrorMessage": "Não foi possível confirmar o agendamento vinculado a este contato. Tente novamente.",
     "callButtonAriaLabel": "Ligar para {{name}}",
     "linkedToBookingLabel": "Vinculado a um agendamento",
+    "linkedToBookingPendingLabel": "Agendamento pendente de confirmação",
     "editButtonAriaLabel": "Editar contato",
     "deleteButtonAriaLabel": "Excluir contato",
+    "scheduleButtonAriaLabel": "Agendar visita",
+    "scheduleErrorMessage": "Não foi possível agendar. O horário pode não estar mais disponível, ou este contato já foi agendado.",
+    "scheduleDialog": {
+      "title": "Agendar visita",
+      "emptyState": "Nenhum horário livre encontrado nos próximos 14 dias. Verifique se sua agenda está conectada em Disponibilidade.",
+      "confirmButton": "Confirmar",
+      "cancelButton": "Cancelar"
+    },
     "column": {
       "new": "Novo",
       "inConversation": "Em conversa",
       "scheduled": "Agendado",
       "converted": "Convertido",
-      "lost": "Perdido"
+      "lost": "Perdido",
+      "discarded": "Descartados"
     },
     "source": {
       "landingPage": "Landing page",
@@ -172,6 +186,29 @@
       "noBookingOption": "Nenhum",
       "saveButton": "Salvar",
       "cancelButton": "Cancelar"
+    },
+    "list": {
+      "noResultsState": "Nenhum contato encontrado com os filtros aplicados.",
+      "actionsButtonAriaLabel": "Mais ações para {{name}}",
+      "callMenuItem": "Ligar",
+      "editMenuItem": "Editar",
+      "columns": {
+        "contactName": "Nome",
+        "contactPhone": "Telefone",
+        "city": "Cidade",
+        "source": "Canal de origem",
+        "status": "Status",
+        "createdAt": "Criado em"
+      },
+      "filters": {
+        "title": "Filtros",
+        "searchLabel": "Nome do contato",
+        "cityLabel": "Cidade",
+        "sourceLabel": "Canal de origem",
+        "statusLabel": "Status",
+        "allOption": "Todos",
+        "clearButton": "Limpar filtros"
+      }
     }
   }
 }
