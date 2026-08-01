@@ -70,16 +70,25 @@
         <div class="booking-card__address">
           @if (contact.address && contact.number) {
             <p>
-              {{ contact.address }}, {{ contact.number }} –
-              {{ contact.city }}/{{ contact.state }}
+              {{ contact.address }}, {{ contact.number }} – {{ contact.city }}
+              @if (contact.state) {
+                /{{ contact.state }}
+              }
             </p>
           } @else {
-            <p>{{ contact.city }}/{{ contact.state }}</p>
+            <p>
+              {{ contact.city }}
+              @if (contact.state) {
+                /{{ contact.state }}
+              }
+            </p>
           }
-          <p>
-            {{ 'incomingBookings.zipCodeLabel' | transloco }}:
-            {{ contact.zipCode }}
-          </p>
+          @if (contact.zipCode) {
+            <p>
+              {{ 'incomingBookings.zipCodeLabel' | transloco }}:
+              {{ contact.zipCode }}
+            </p>
+          }
 
           @if (contact.distanceKm !== undefined) {
             <p class="booking-card__distance">

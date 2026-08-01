@@ -61,6 +61,15 @@ export class LeadsService {
     return this.http.delete<void>(`${this.apiBaseUrl}/leads/${id}`);
   }
 
+  scheduleVisit(
+    leadId: string,
+    input: { startAt: string; endAt: string },
+  ): Observable<Lead> {
+    return this.http
+      .post<LeadDto>(`${this.apiBaseUrl}/leads/${leadId}/schedule`, input)
+      .pipe(map(toLeadModel));
+  }
+
   private toRequestBody(input: CreateLeadInput) {
     return {
       contactName: input.contactName,

@@ -13,7 +13,7 @@ export type BookingCustomerContactDto =
 export function toBookingModel(dto: BookingDto): Booking {
   return {
     id: dto.id,
-    userId: dto.userId,
+    userId: dto.userId ?? undefined,
     professionalId: dto.professionalId,
     startAt: dto.startAt,
     endAt: dto.endAt,
@@ -35,8 +35,8 @@ function toBookingCustomerContactModel(
     name: dto.name,
     phone: dto.phone,
     city: dto.city,
-    state: dto.state,
-    zipCode: dto.zipCode,
+    state: dto.state ?? undefined,
+    zipCode: dto.zipCode ?? undefined,
     address: dto.address ?? undefined,
     number: dto.number ?? undefined,
     distanceKm: dto.distanceKm != null ? toNumber(dto.distanceKm) : undefined,

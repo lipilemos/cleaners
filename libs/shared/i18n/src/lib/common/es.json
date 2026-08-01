@@ -8,5 +8,6 @@
   "genericErrorMessage": "Algo salió mal. Inténtalo de nuevo.",
   "sessionExpiredMessage": "Tu sesión ha caducado. Inicia sesión de nuevo.",
   "retryButton": "Intentar de nuevo",
-  "dismiss": "Cerrar"
+  "dismiss": "Cerrar",
+  "okButton": "OK"
 }

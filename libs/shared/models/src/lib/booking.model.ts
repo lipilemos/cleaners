@@ -10,8 +10,10 @@ export interface BookingCustomerContact {
   readonly name: string;
   readonly phone: string;
   readonly city: string;
-  readonly state: string;
-  readonly zipCode: string;
+  // Ausente para um agendamento avulso (sem User, ver Booking.userId abaixo) — o contato vem só do Lead
+  // (nome/telefone/cidade), sem estado/CEP/endereço exato/distância.
+  readonly state?: string;
+  readonly zipCode?: string;
   readonly address?: string;
   readonly number?: string;
   readonly distanceKm?: number;
@@ -19,7 +21,9 @@ export interface BookingCustomerContact {
 
 export interface Booking {
   readonly id: string;
-  readonly userId: string;
+  // Ausente quando o Booking nasce sem User cadastrado (agendado pelo profissional a partir de um Lead,
+  // ver ScheduleLeadVisitRequest/professional-portal feature leads) — o contato vem de customerContact.
+  readonly userId?: string;
   readonly professionalId: string;
   readonly startAt: string;
   readonly endAt: string;

@@ -6,8 +6,9 @@
       @if (lead().bookingId) {
         <mat-icon
           class="lead-card__linked-icon"
-          [attr.aria-label]="'leads.linkedToBookingLabel' | transloco"
-          [title]="'leads.linkedToBookingLabel' | transloco"
+          [class.lead-card__linked-icon--pending]="isBookingPending()"
+          [attr.aria-label]="linkedIconLabelKey() | transloco"
+          [title]="linkedIconLabelKey() | transloco"
         >
           event_available
         </mat-icon>
@@ -41,6 +42,17 @@
   </mat-card-content>
 
   <mat-card-actions class="lead-card__actions">
+    @if (!lead().bookingId && lead().status !== 'new') {
+      <button
+        mat-icon-button
+        type="button"
+        [disabled]="processing()"
+        [attr.aria-label]="'leads.scheduleButtonAriaLabel' | transloco"
+        (click)="schedule.emit()"
+      >
+        <mat-icon>event</mat-icon>
+      </button>
+    }
     <button
       mat-icon-button
       type="button"

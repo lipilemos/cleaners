@@ -14,36 +14,46 @@
     </button>
   </div>
 
-  @if (store.actionErrorKey(); as errorKey) {
-    <p class="leads-page__error" role="alert">{{ errorKey | transloco }}</p>
-  }
-
-  <div class="leads-board" cdkDropListGroup>
-    @for (column of columns; track column.status) {
-      <div class="leads-board__column">
-        <h2>{{ column.titleKey | transloco }} ({{ column.leads().length }})</h2>
-        <div
-          class="leads-board__column-body"
-          cdkDropList
-          [cdkDropListData]="column.leads()"
-          (cdkDropListDropped)="onDrop($event, column.status)"
-        >
-          @for (lead of column.leads(); track lead.id) {
-            <app-lead-card
-              [lead]="lead"
-              [processing]="store.isProcessing(lead.id)"
-              (edit)="openEdit(lead)"
-              (delete)="onDelete(lead)"
-              cdkDrag
-              [cdkDragData]="lead"
-            />
-          } @empty {
-            <p class="leads-board__empty">
-              {{ 'leads.emptyColumn' | transloco }}
-            </p>
-          }
-        </div>
+  <mat-tab-group class="leads-page__tabs" animationDuration="0ms">
+    <mat-tab [label]="'leads.boardTabLabel' | transloco">
+      <div class="leads-board" cdkDropListGroup #board>
+        @for (column of columns; track column.status) {
+          <div class="leads-board__column">
+            <h2>
+              {{ column.titleKey | transloco }} ({{ column.leads().length }})
+            </h2>
+            <div
+              class="leads-board__column-body"
+              cdkDropList
+              [cdkDropListData]="column.leads()"
+              (cdkDropListDropped)="onDrop($event, column.status)"
+            >
+              @for (lead of column.leads(); track lead.id) {
+                <app-lead-card
+                  [lead]="lead"
+                  [processing]="store.isProcessing(lead.id)"
+                  (edit)="openEdit(lead)"
+                  (delete)="onDelete(lead)"
+                  (schedule)="openSchedule(lead)"
+                  cdkDrag
+                  [cdkDragData]="lead"
+                  (cdkDragStarted)="onDragStarted()"
+                  (cdkDragMoved)="onDragMoved($event)"
+                  (cdkDragEnded)="onDragEnded()"
+                />
+              } @empty {
+                <p class="leads-board__empty">
+                  {{ 'leads.emptyColumn' | transloco }}
+                </p>
+              }
+            </div>
+          </div>
+        }
       </div>
-    }
-  </div>
+    </mat-tab>
+
+    <mat-tab [label]="'leads.listTabLabel' | transloco">
+      <app-lead-list [leads]="store.leads()" (edit)="openEdit($event)" />
+    </mat-tab>
+  </mat-tab-group>
 </div>

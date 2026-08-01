@@ -6,7 +6,7 @@ import {
 
 const authGuard = createAuthGuard('/login', 'Professional');
 const redirectIfAuthenticatedGuard = createRedirectIfAuthenticatedGuard(
-  '/availability',
+  '/incoming-bookings',
   'Professional',
 );
 
@@ -23,14 +23,6 @@ export const appRoutes: Route[] = [
     loadChildren: () =>
       import('./features/auth/register/register.routes').then(
         (m) => m.registerRoutes,
-      ),
-  },
-  {
-    path: 'availability',
-    canActivate: [authGuard],
-    loadChildren: () =>
-      import('./features/availability/availability.routes').then(
-        (m) => m.availabilityRoutes,
       ),
   },
   {
@@ -63,6 +55,6 @@ export const appRoutes: Route[] = [
         (m) => m.professionalProfileRoutes,
       ),
   },
-  { path: '', pathMatch: 'full', redirectTo: 'availability' },
-  { path: '**', redirectTo: 'availability' },
+  { path: '', pathMatch: 'full', redirectTo: 'incoming-bookings' },
+  { path: '**', redirectTo: 'incoming-bookings' },
 ];

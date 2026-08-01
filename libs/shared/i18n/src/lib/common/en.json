@@ -8,5 +8,6 @@
   "genericErrorMessage": "Something went wrong. Please try again.",
   "sessionExpiredMessage": "Your session has expired. Please log in again.",
   "retryButton": "Try again",
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "okButton": "OK"
 }

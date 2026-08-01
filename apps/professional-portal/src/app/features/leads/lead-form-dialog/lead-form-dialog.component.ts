@@ -89,9 +89,14 @@ export class LeadFormDialogComponent {
       nonNullable: true,
     }),
     city: new FormControl(this.data.lead?.city ?? '', { nonNullable: true }),
-    source: new FormControl<LeadSource | null>(this.data.lead?.source ?? null, {
-      validators: [Validators.required],
-    }),
+    source: new FormControl<LeadSource | null>(
+      {
+        value: this.data.lead?.source ?? null,
+        // canal de origem não é editável após a criação do lead (só a API sabe de onde ele veio)
+        disabled: this.data.mode === 'edit',
+      },
+      { validators: [Validators.required] },
+    ),
     bookingId: new FormControl<string | null>(
       this.data.lead?.bookingId ?? null,
     ),

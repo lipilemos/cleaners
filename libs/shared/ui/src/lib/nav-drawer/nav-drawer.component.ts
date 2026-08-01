@@ -43,6 +43,10 @@ export class NavDrawerComponent {
   // professional-portal gerencia pedidos recebidos via portal-toolbar, não pelo drawer) — quando
   // omitido, o item correspondente não é renderizado (ver nav-drawer.component.html).
   readonly bookingsRoute = input<string>();
+  // Opcional: só o professional-portal tem uma página de Leads/Contatos para linkar no drawer hoje
+  // (o client-app não tem esse conceito) — quando omitido, o item correspondente não é renderizado
+  // (ver nav-drawer.component.html).
+  readonly leadsRoute = input<string>();
   readonly appVersion = input.required<string>();
 
   readonly logout = output<void>();

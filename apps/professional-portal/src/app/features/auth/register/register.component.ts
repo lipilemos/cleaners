@@ -12,7 +12,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { ProfessionalAccount } from '../../../core/session/professional-account';
 
 // Rota pós-cadastro do profissional — mesmo destino do pós-login (LoginComponent).
-const HOME_PATH = '/availability';
+const HOME_PATH = '/incoming-bookings';
 
 // Cadastro separado e independente do client-app (CLAUDE.md secao 1.2), mesmo padrão do LoginComponent
 // deste app: RegisterFormComponent (@cleaners/ui) é compartilhado e apresentacional; este container

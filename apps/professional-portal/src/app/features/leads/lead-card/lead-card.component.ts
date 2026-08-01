@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   input,
   output,
 } from '@angular/core';
@@ -28,6 +29,19 @@ export class LeadCardComponent {
 
   readonly edit = output<void>();
   readonly delete = output<void>();
+  readonly schedule = output<void>();
+
+  // Booking vinculado ainda não confirmado pelo profissional (agendado pelo client-app, mas
+  // BookingService.ConfirmAsync ainda não rodou) — sinaliza isso no ícone de vínculo (CLAUDE.md 1.3,
+  // LeadDto.BookingStatus).
+  protected readonly isBookingPending = computed(
+    () => this.lead().bookingStatus === 'pending',
+  );
+  protected readonly linkedIconLabelKey = computed(() =>
+    this.isBookingPending()
+      ? 'leads.linkedToBookingPendingLabel'
+      : 'leads.linkedToBookingLabel',
+  );
 
   // Mesmo raciocínio de BookingCardComponent.telHref (CLAUDE.md secao 5.4): nunca logar o telefone,
   // só montar o href `tel:` tratado pelo próprio navegador/dispositivo.
